@@ -60,7 +60,7 @@ public class RenderBoulder extends EntityRenderer<EntityBoulderBase, RenderBould
             model.setupAnim(entityIn, 0, 0, frame, 0, 0);
             if (entityIn instanceof EntityBoulderSculptor.EntityBoulderSculptorCrumbling crumbling) {
                 if (crumbling.isCrumbling()) {
-                    poseStack.mulPose(new Quaternionf().rotationXYZ(0.03f * (float) Math.cos(frame * 4f + 234f), 0.03f * (float) Math.cos(frame * 2.2f + 45), 0.03f * (float) Math.cos(frame * 3.5f + 409)));
+                    poseStack.rotate(new Quaternionf().rotationXYZ(0.03f * (float) Math.cos(frame * 4f + 234f), 0.03f * (float) Math.cos(frame * 2.2f + 45), 0.03f * (float) Math.cos(frame * 3.5f + 409)));
                 }
             }
             BlockModelResolver blockModelResolver = new BlockModelResolver(Minecraft.getInstance().getModelManager());

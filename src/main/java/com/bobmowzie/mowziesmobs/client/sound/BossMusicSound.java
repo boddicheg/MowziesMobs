@@ -11,7 +11,7 @@ public class BossMusicSound extends AbstractTickableSoundInstance {
     private MowzieEntity boss;
     private BossMusic music;
 
-    private final SoundEvent soundEvent;
+    private final SoundEvent bossSoundEvent;
     ControlledAnimation volumeControl;
 
     private boolean shouldPlay;
@@ -22,7 +22,7 @@ public class BossMusicSound extends AbstractTickableSoundInstance {
 
     public BossMusicSound(SoundEvent sound, MowzieEntity boss, BossMusic music, boolean looping) {
         super(sound, SoundSource.MUSIC, SoundInstance.createUnseededRandom());
-        this.soundEvent = sound;
+        this.bossSoundEvent = sound;
         this.boss = boss;
         this.music = music;
         this.attenuation = Attenuation.NONE;
@@ -66,8 +66,8 @@ public class BossMusicSound extends AbstractTickableSoundInstance {
         return boss;
     }
 
-    public SoundEvent getSoundEvent() {
-        return soundEvent;
+    public SoundEvent getBossSoundEvent() {
+        return bossSoundEvent;
     }
 
     public void doStop() {

@@ -26,8 +26,8 @@ public class RenderNaga extends MowzieLLibraryRenderer<EntityNaga, RenderNaga.Na
     }
 
     @Override
-    protected AABB getBoundingBoxForCulling(EntityNaga entity) {
-        return super.getBoundingBoxForCulling(entity).inflate(12.0D);
+    protected AABB getBoundingBoxForCulling(EntityNaga entity, float partialTicks) {
+        return super.getBoundingBoxForCulling(entity, partialTicks).inflate(12.0D);
     }
 
     @Override

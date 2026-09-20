@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.server.world.spawn;
 
+import com.bobmowzie.mowziesmobs.server.util.BlockStateUtil;
 import com.bobmowzie.mowziesmobs.server.config.ConfigHandler;
 import com.bobmowzie.mowziesmobs.server.entity.EntityHandler;
 import com.bobmowzie.mowziesmobs.server.entity.MowzieEntity;
@@ -31,7 +32,7 @@ public class SpawnHandler {
     private static final SpawnPlacementType MM_SPAWN = (level, position, type) -> {
         BlockState below = level.getBlockState(position.below());
 
-        if (type == null || below.is(Blocks.BEDROCK) || below.is(Blocks.BARRIER) || !below.blocksMotion()) {
+        if (type == null || below.is(Blocks.BEDROCK) || below.is(Blocks.BARRIER) || !BlockStateUtil.blocksMotion(below)) {
             return false;
         }
 

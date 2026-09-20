@@ -1,6 +1,9 @@
 {
   "values": [
-    "#minecraft:stone_bricks",
+    {
+      "id": "#minecraft:stone_bricks",
+      "required": false
+    },
     "minecraft:bricks",
     "minecraft:deepslate_bricks",
     "minecraft:cracked_deepslate_bricks",

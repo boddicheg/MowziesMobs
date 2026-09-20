@@ -46,7 +46,7 @@ public class RenderPoisonBall extends EntityRenderer<EntityPoisonBall, RenderPoi
     @Override
     public void submit(PoisonBallRenderState state, PoseStack poseStack, SubmitNodeCollector renderTasks, CameraRenderState cameraState) {
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YN.rotationDegrees(state.yRot));
+        poseStack.rotateDegrees(Axis.YN, state.yRot);
 
         RenderType renderType = RenderTypes.entityTranslucent(TEXTURE);
 

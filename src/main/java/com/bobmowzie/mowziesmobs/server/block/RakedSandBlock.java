@@ -88,7 +88,7 @@ public class RakedSandBlock extends ColoredFallingBlock {
     }
 
     public PushReaction getPistonPushReaction(BlockState p_49415_) {
-        return PushReaction.NORMAL;
+        return PushReaction.PUSH_PULL;
     }
 
     // PORTING NOTE (1.21.1 -> 26.1.2): BlockBehaviour#onRemove(BlockState, Level, BlockPos, BlockState newState,

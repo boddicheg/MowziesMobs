@@ -3,21 +3,17 @@
     {
       "name": "grottol_pickaxe",
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "killed_by_player"
-        }
-      ],
+      "condition": {
+        "type": "killed_by_player"
+      },
       "entries": [
         {
           "type": "item",
           "name": "minecraft:diamond",
           "weight": 1,
-          "functions": [
-            {
-              "function": "mowziesmobs:grottol_death_type"
-            }
-          ]
+          "modifier": {
+            "type": "mowziesmobs:grottol_death_type"
+          }
         }
       ]
     }

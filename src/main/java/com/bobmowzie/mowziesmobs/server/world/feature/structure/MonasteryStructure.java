@@ -47,6 +47,8 @@ public class MonasteryStructure extends MowzieStructure {
                 context.registryAccess(),
                 context.chunkGenerator(),
                 context.biomeSource(),
+                context.climateSampler(),
+                context.biomeResolver(),
                 context.randomState(),
                 context.structureTemplateManager(),
                 context.random(),

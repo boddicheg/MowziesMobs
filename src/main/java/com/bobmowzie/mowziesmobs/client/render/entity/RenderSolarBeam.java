@@ -121,14 +121,14 @@ public class RenderSolarBeam extends EntityRenderer<EntitySolarBeam, RenderSolar
         PoseStack matrixStackIn = new PoseStack();
         matrixStackIn.last().set(parentPose);
         Quaternionf quat = this.entityRenderDispatcher.camera.rotation();
-        matrixStackIn.mulPose(quat);
+        matrixStackIn.rotate(quat);
         renderFlatQuad(frame, matrixStackIn.last().pose(), matrixStackIn.last().normal(), builder, packedLightIn);
     }
 
     private void renderEnd(int frame, Direction side, PoseStack matrixStackIn, VertexConsumer builder, int packedLightIn) {
         matrixStackIn.pushPose();
         Quaternionf quat = this.entityRenderDispatcher.camera.rotation();
-        matrixStackIn.mulPose(quat);
+        matrixStackIn.rotate(quat);
         renderFlatQuad(frame, matrixStackIn.last().pose(), matrixStackIn.last().normal(), builder, packedLightIn);
         matrixStackIn.popPose();
         if (side == null) {
@@ -137,7 +137,7 @@ public class RenderSolarBeam extends EntityRenderer<EntitySolarBeam, RenderSolar
         matrixStackIn.pushPose();
         Quaternionf sideQuat = side.getRotation();
         sideQuat.mul(MathUtils.quatFromRotationXYZ(90, 0, 0, true));
-        matrixStackIn.mulPose(sideQuat);
+        matrixStackIn.rotate(sideQuat);
         matrixStackIn.translate(0, 0, -0.01f);
         renderFlatQuad(frame, matrixStackIn.last().pose(), matrixStackIn.last().normal(), builder, packedLightIn);
         matrixStackIn.popPose();
@@ -158,19 +158,19 @@ public class RenderSolarBeam extends EntityRenderer<EntitySolarBeam, RenderSolar
     private void renderBeam(boolean clearerView, float length, float yaw, float pitch, int frame, PoseStack.Pose parentPose, VertexConsumer builder, int packedLightIn) {
         PoseStack matrixStackIn = new PoseStack();
         matrixStackIn.last().set(parentPose);
-        matrixStackIn.mulPose(MathUtils.quatFromRotationXYZ(90, 0, 0, true));
-        matrixStackIn.mulPose(MathUtils.quatFromRotationXYZ(0, 0, yaw - 90f, true));
-        matrixStackIn.mulPose(MathUtils.quatFromRotationXYZ(-pitch, 0, 0, true));
+        matrixStackIn.rotate(MathUtils.quatFromRotationXYZ(90, 0, 0, true));
+        matrixStackIn.rotate(MathUtils.quatFromRotationXYZ(0, 0, yaw - 90f, true));
+        matrixStackIn.rotate(MathUtils.quatFromRotationXYZ(-pitch, 0, 0, true));
         matrixStackIn.pushPose();
         if (!clearerView) {
-            matrixStackIn.mulPose(MathUtils.quatFromRotationXYZ(0, Minecraft.getInstance().gameRenderer.mainCamera().xRot() + 90, 0, true));
+            matrixStackIn.rotate(MathUtils.quatFromRotationXYZ(0, Minecraft.getInstance().gameRenderer.mainCamera().xRot() + 90, 0, true));
         }
         drawBeam(clearerView, length, frame, matrixStackIn.last().pose(), matrixStackIn.last().normal(), builder, packedLightIn);
         matrixStackIn.popPose();
 
         if (!clearerView) {
             matrixStackIn.pushPose();
-            matrixStackIn.mulPose(MathUtils.quatFromRotationXYZ(0, -Minecraft.getInstance().gameRenderer.mainCamera().xRot() - 90, 0, true));
+            matrixStackIn.rotate(MathUtils.quatFromRotationXYZ(0, -Minecraft.getInstance().gameRenderer.mainCamera().xRot() - 90, 0, true));
             drawBeam(clearerView, length, frame, matrixStackIn.last().pose(), matrixStackIn.last().normal(), builder, packedLightIn);
             matrixStackIn.popPose();
         }

@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.client.model.entity;
 
+import net.minecraft.world.entity.LivingEntity;
 import com.bobmowzie.mowziesmobs.MMCommon;
 import com.bobmowzie.mowziesmobs.client.model.tools.geckolib.MowzieGeoBone;
 import com.bobmowzie.mowziesmobs.client.model.tools.geckolib.MowzieGeoModel;
@@ -301,7 +302,8 @@ public class ModelGeckoBiped extends MowzieGeoModel<GeckoPlayer> {
 
 	protected HumanoidArm getMainHand(Player entityIn) {
 		HumanoidArm handside = entityIn.getMainArm();
-		return entityIn.swingingArm == InteractionHand.MAIN_HAND ? handside : handside.getOpposite();
+		LivingEntity.SwingDescription swing = entityIn.getCurrentSwing();
+		return swing != null && swing.hand() == InteractionHand.MAIN_HAND ? handside : handside.getOpposite();
 	}
 
 	public static void breathAnim(MowzieGeoBone rightArm, MowzieGeoBone leftArm, float ageInTicks, float armBreathAmount) {

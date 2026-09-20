@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.server.ability.abilities.player.geomancy;
 
+import com.bobmowzie.mowziesmobs.server.util.BlockStateUtil;
 import com.bobmowzie.mowziesmobs.MMCommon;
 import com.bobmowzie.mowziesmobs.client.particle.ParticleHandler;
 import com.bobmowzie.mowziesmobs.client.particle.util.AdvancedParticleBase;
@@ -91,7 +92,7 @@ public class SpawnBoulderAbility extends PlayerAbility {
         this.spawnBoulderBlock = getUser().level().getBlockState(spawnBoulderPos);
         if (result.getDirection() == Direction.DOWN) return false;
         BlockState blockAbove = getUser().level().getBlockState(spawnBoulderPos.above());
-        if (blockAbove.blocksMotion())
+        if (BlockStateUtil.blocksMotion(blockAbove))
             return false;
         return EffectGeomancy.isBlockUseable(spawnBoulderBlock);
     }

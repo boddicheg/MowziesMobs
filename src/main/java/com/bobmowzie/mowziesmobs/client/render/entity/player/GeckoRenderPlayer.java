@@ -443,7 +443,7 @@ public class GeckoRenderPlayer extends GeoObjectRenderer<GeckoPlayer, Void, GeoR
     private void applyBodyPose(AbstractClientPlayer player, PoseStack poseStack, float partialTick) {
         poseStack.scale(0.9375F, 0.9375F, 0.9375F);
         float bodyRot = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - bodyRot));
+        poseStack.rotateDegrees(Axis.YP, 180.0F - bodyRot);
     }
 
     private void updateAttachmentPoints() {

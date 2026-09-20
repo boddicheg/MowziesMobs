@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.server.entity.effects;
 
+import com.bobmowzie.mowziesmobs.server.util.BlockStateUtil;
 import net.minecraft.world.InteractionResult;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import com.bobmowzie.mowziesmobs.server.capability.DataHandler;
@@ -154,10 +155,10 @@ public class EntityAxeAttack extends EntityMagicEffect {
                         int hitX = Mth.floor(px);
                         int hitZ = Mth.floor(pz);
                         BlockPos pos = new BlockPos(hitX, hitY, hitZ);
-                        BlockPos abovePos = new BlockPos(pos).above();
+                        BlockPos abovePos = pos.above();
                         BlockState block = level().getBlockState(pos);
                         BlockState blockAbove = level().getBlockState(abovePos);
-                        if (!block.isAir() && block.isRedstoneConductor(level(), pos) && !block.hasBlockEntity() && !blockAbove.blocksMotion()) {
+                        if (!block.isAir() && block.isRedstoneConductor(level(), pos) && !block.hasBlockEntity() && !BlockStateUtil.blocksMotion(blockAbove)) {
                             EntityFallingBlock fallingBlock = new EntityFallingBlock(EntityHandler.FALLING_BLOCK, level(), block, 0.3f);
                             fallingBlock.setPos(hitX + 0.5, hitY + 1, hitZ + 0.5);
                             level().addFreshEntity(fallingBlock);
@@ -245,7 +246,7 @@ public class EntityAxeAttack extends EntityMagicEffect {
             return;
         }
 
-        if (targetEntity.is(EntityTypeTags.REDIRECTABLE_PROJECTILE) && targetEntity instanceof Projectile projectile && projectile.deflect(ProjectileDeflection.AIM_DEFLECT, this, net.minecraft.world.entity.EntityReference.of(this), true)) {
+        if (targetEntity.is(EntityTypeTags.REDIRECTABLE_PROJECTILE) && targetEntity instanceof Projectile projectile && projectile.deflect(ProjectileDeflection.AIM_DEFLECT, this, net.minecraft.world.entity.EntityReference.of(this), true, 1.0D)) {
             this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_NODAMAGE, this.getSoundSource());
             resetModifiers(player, newStack, oldStack);
             player.setItemInHand(InteractionHand.MAIN_HAND, oldStack);
@@ -286,9 +287,9 @@ public class EntityAxeAttack extends EntityMagicEffect {
                     player.setSprinting(false);
                 }
 
-                if (targetEntity instanceof ServerPlayer && targetEntity.hurtMarked) {
+                if (targetEntity instanceof ServerPlayer && targetEntity.needsSync) {
                     ((ServerPlayer) targetEntity).connection.send(new ClientboundSetEntityMotionPacket(targetEntity));
-                    targetEntity.hurtMarked = false;
+                    targetEntity.needsSync = false;
                     targetEntity.setDeltaMovement(targetMovement);
                 }
 

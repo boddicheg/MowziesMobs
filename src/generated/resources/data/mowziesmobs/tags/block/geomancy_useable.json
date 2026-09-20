@@ -1,23 +1,64 @@
 {
-  "__comment": "These blocks can be used with Geomancy abilities. Blocks that copy their properties from these tagged blocks will also be useable.",
   "values": [
     "#mowziesmobs:bricks",
     "#mowziesmobs:concrete",
     "#mowziesmobs:concrete_powder",
-    "#minecraft:dirt",
-    "#minecraft:terracotta",
-    "#minecraft:nylium",
-    "#c:glazed_terracottas",
-    "#c:cobblestones",
-    "#c:end_stones",
-    "#c:gravels",
-    "#c:netherracks",
-    "#c:obsidians",
-    "#c:ores",
-    "#c:sands",
-    "#c:sandstone/blocks",
-    "#c:sandstone/slabs",
-    "#c:stones",
+    {
+      "id": "#minecraft:dirt",
+      "required": false
+    },
+    {
+      "id": "#minecraft:terracotta",
+      "required": false
+    },
+    {
+      "id": "#minecraft:nylium",
+      "required": false
+    },
+    {
+      "id": "#c:glazed_terracottas",
+      "required": false
+    },
+    {
+      "id": "#c:cobblestones",
+      "required": false
+    },
+    {
+      "id": "#c:end_stones",
+      "required": false
+    },
+    {
+      "id": "#c:gravels",
+      "required": false
+    },
+    {
+      "id": "#c:netherracks",
+      "required": false
+    },
+    {
+      "id": "#c:obsidians",
+      "required": false
+    },
+    {
+      "id": "#c:ores",
+      "required": false
+    },
+    {
+      "id": "#c:sands",
+      "required": false
+    },
+    {
+      "id": "#c:sandstone/blocks",
+      "required": false
+    },
+    {
+      "id": "#c:sandstone/slabs",
+      "required": false
+    },
+    {
+      "id": "#c:stones",
+      "required": false
+    },
     "minecraft:blackstone",
     "minecraft:basalt",
     "minecraft:smooth_basalt",

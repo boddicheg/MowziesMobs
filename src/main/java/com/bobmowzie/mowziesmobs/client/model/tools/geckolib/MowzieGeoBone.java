@@ -499,7 +499,7 @@ public class MowzieGeoBone {
         float dz = (float) (entity.zOld + (entity.getZ() - entity.zOld) * delta);
         matrixStack.translate(dx, dy, dz);
         float dYaw = Mth.rotLerp(delta, entity.yRotO, entity.getYRot());
-        matrixStack.mulPose(MathUtils.quatFromRotationXYZ(0, -dYaw + 180, 0, true));
+        matrixStack.rotate(MathUtils.quatFromRotationXYZ(0, -dYaw + 180, 0, true));
         matrixStack.scale(-1, -1, 1);
         matrixStack.translate(0, -1.5f, 0);
 
@@ -516,7 +516,7 @@ public class MowzieGeoBone {
         float dz = (float) (entity.zOld + (entity.getZ() - entity.zOld) * delta);
         matrixStack.translate(dx, dy, dz);
         float dYaw = Mth.rotLerp(delta, entity.yRotO, entity.getYRot());
-        matrixStack.mulPose(MathUtils.quatFromRotationXYZ(0, -dYaw + 180, 0, true));
+        matrixStack.rotate(MathUtils.quatFromRotationXYZ(0, -dYaw + 180, 0, true));
         matrixStack.scale(-1, -1, 1);
         matrixStack.translate(0, -1.5f, 0);
         PoseStack.Pose matrixEntry = matrixStack.last();

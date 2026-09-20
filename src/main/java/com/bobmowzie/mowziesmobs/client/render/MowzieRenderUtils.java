@@ -31,7 +31,7 @@ public class MowzieRenderUtils {
     public static Vec3 getWorldPosFromModel(Entity entity, float entityYaw, AdvancedModelRenderer modelRenderer) {
         PoseStack matrixStack = new PoseStack();
         matrixStack.translate(entity.getX(), entity.getY(), entity.getZ());
-        matrixStack.mulPose(MathUtils.quatFromRotationXYZ(0, -entityYaw + 180, 0, true));
+        matrixStack.rotate(MathUtils.quatFromRotationXYZ(0, -entityYaw + 180, 0, true));
         matrixStack.scale(-1, -1, 1);
         matrixStack.translate(0, -1.5f, 0);
         MowzieRenderUtils.matrixStackFromModel(matrixStack, modelRenderer);
@@ -46,15 +46,15 @@ public class MowzieRenderUtils {
     public static void translateRotateGeckolib(MowzieGeoBone bone, PoseStack matrixStackIn) {
         matrixStackIn.translate((double)(bone.getPivotX() / 16.0F), (double)(bone.getPivotY() / 16.0F), (double)(bone.getPivotZ() / 16.0F));
         if (bone.getRotZ() != 0.0F) {
-            matrixStackIn.mulPose(Axis.ZP.rotation(bone.getRotZ()));
+            matrixStackIn.rotate(Axis.ZP, bone.getRotZ());
         }
 
         if (bone.getRotY() != 0.0F) {
-            matrixStackIn.mulPose(Axis.YP.rotation(bone.getRotY()));
+            matrixStackIn.rotate(Axis.YP, bone.getRotY());
         }
 
         if (bone.getRotX() != 0.0F) {
-            matrixStackIn.mulPose(Axis.XP.rotation(bone.getRotX()));
+            matrixStackIn.rotate(Axis.XP, bone.getRotX());
         }
 
         matrixStackIn.scale(bone.getScaleX(), bone.getScaleY(), bone.getScaleZ());
@@ -69,7 +69,7 @@ public class MowzieRenderUtils {
     public static Vec3 getWorldPosFromModel(Entity entity, float entityYaw, MowzieGeoBone geoBone) {
         PoseStack matrixStack = new PoseStack();
         matrixStack.translate(entity.getX(), entity.getY(), entity.getZ());
-        matrixStack.mulPose(MathUtils.quatFromRotationXYZ(0, -entityYaw + 180, 0, true));
+        matrixStack.rotate(MathUtils.quatFromRotationXYZ(0, -entityYaw + 180, 0, true));
         matrixStack.scale(-1, -1, 1);
         matrixStack.translate(0, -1.5f, 0);
         MowzieRenderUtils.matrixStackFromModel(matrixStack, geoBone);
@@ -106,15 +106,15 @@ public class MowzieRenderUtils {
 
     public static void rotateMirror(PoseStack stack, MowzieGeoBone bone) {
         if (bone.getRotZ() != 0.0F) {
-            stack.mulPose(Axis.ZP.rotation(-bone.getRotZ()));
+            stack.rotate(Axis.ZP, -bone.getRotZ());
         }
 
         if (bone.getRotY() != 0.0F) {
-            stack.mulPose(Axis.YP.rotation(-bone.getRotY()));
+            stack.rotate(Axis.YP, -bone.getRotY());
         }
 
         if (bone.getRotX() != 0.0F) {
-            stack.mulPose(Axis.XP.rotation(bone.getRotX()));
+            stack.rotate(Axis.XP, bone.getRotX());
         }
 
     }

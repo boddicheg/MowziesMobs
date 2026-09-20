@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.server.entity.sculptor;
 
+import com.bobmowzie.mowziesmobs.mixin.EntityAccessor;
 import com.bobmowzie.mowziesmobs.MMCommon;
 import com.bobmowzie.mowziesmobs.client.model.tools.dynamics.GeckoDynamicChain;
 import com.bobmowzie.mowziesmobs.client.particle.ParticleHandler;
@@ -384,7 +385,7 @@ public class EntitySculptor extends MowzieGeckoEntity {
 
     @Override
     public PushReaction getPistonPushReaction() {
-        return PushReaction.IGNORE;
+        return PushReaction.IGNORE_ENTITY;
     }
 
     public void setDesires(ItemStack stack) {
@@ -1072,7 +1073,7 @@ public class EntitySculptor extends MowzieGeckoEntity {
 
         @Override
         public void start() {
-            getUser().setInvulnerable(true);
+            ((EntityAccessor) getUser()).mowziesmobs$setPermanentlyInvulnerable(true);
             if (getUser().testingPlayer != null) {
                 List<EntityBoulderSculptor> platforms = getUser().level().getEntitiesOfClass(EntityBoulderSculptor.class, getUser().testingPlayer.getBoundingBox().expandTowards(0, -6, 0));
                 if (!platforms.isEmpty()) {

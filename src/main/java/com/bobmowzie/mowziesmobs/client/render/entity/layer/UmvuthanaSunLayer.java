@@ -80,7 +80,7 @@ public class UmvuthanaSunLayer<R extends GeoRenderState> extends GeoRenderLayer<
 
         PoseStack newPoseStack = new PoseStack();
         newPoseStack.translate(vecTranslation.x, vecTranslation.y, vecTranslation.z);
-        newPoseStack.mulPose(renderPassInfo.cameraState().orientation);
+        newPoseStack.rotate(renderPassInfo.cameraState().orientation);
         newPoseStack.scale(scale, scale, scale);
         RenderType renderType = RenderTypes.entityTranslucent(Identifier.fromNamespaceAndPath(MMCommon.MODID, "textures/particle/sun_no_glow.png"), true);
         int packedLight = renderPassInfo.packedLight();

@@ -33,7 +33,7 @@ public class MMBiomeTags extends FabricTagsProvider<Biome> {
         // By default, this includes all overworld biomes and tags
         // Modded biomes may not by included by default
         // During placement, biomes are restricted by the dictionary tags from the Mowzie's Mobs config
-        tag(HAS_MOWZIE_STRUCTURE).addTag(ConventionalBiomeTags.IS_OVERWORLD);
+        tag(HAS_MOWZIE_STRUCTURE).addOptionalTag(ConventionalBiomeTags.IS_OVERWORLD);
 
         tag(IS_MAGICAL).add(Biomes.DARK_FOREST);
     }

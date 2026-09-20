@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.datagen;
 
+import net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement;
 import com.bobmowzie.mowziesmobs.MMCommon;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Vec3i;
@@ -29,7 +30,7 @@ public class StructureSetHandler {
 
     public static void bootstrap(BootstrapContext<StructureSet> context) {
         HolderGetter<Structure> structures = context.lookup(Registries.STRUCTURE);
-        Optional<StructurePlacement.ExclusionZone> villageExclusionZone = Optional.of(new StructurePlacement.ExclusionZone(context.lookup(Registries.STRUCTURE_SET).getOrThrow(BuiltinStructureSets.VILLAGES), 7));
+        Optional<AbstractSpreadingStructurePlacement.ExclusionZone> villageExclusionZone = Optional.of(new AbstractSpreadingStructurePlacement.ExclusionZone(context.lookup(Registries.STRUCTURE_SET).getOrThrow(BuiltinStructureSets.VILLAGES), 7));
 
         context.register(WROUGHT_CHAMBERS, new StructureSet(
                 structures.getOrThrow(StructureHandler.WROUGHT_CHAMBER),
@@ -40,7 +41,7 @@ public class StructureSetHandler {
                 structures.getOrThrow(StructureHandler.UMVUTHANA_GROVE),
                 new RandomSpreadStructurePlacement(
                         Vec3i.ZERO,
-                        StructurePlacement.FrequencyReductionMethod.DEFAULT,
+                        AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT,
                         1,
                         23311138,
                         villageExclusionZone,
@@ -54,7 +55,7 @@ public class StructureSetHandler {
                 structures.getOrThrow(StructureHandler.FROSTMAW),
                 new RandomSpreadStructurePlacement(
                         Vec3i.ZERO,
-                        StructurePlacement.FrequencyReductionMethod.DEFAULT,
+                        AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT,
                         1,
                         23317578,
                         villageExclusionZone,

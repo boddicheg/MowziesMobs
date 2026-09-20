@@ -64,8 +64,8 @@ public class RenderElokosa extends MowzieGeoEntityRenderer<EntityElokosa, Render
     }
 
     @Override
-    public boolean shouldRender(EntityElokosa entity, Frustum p_114492_, double p_114493_, double p_114494_, double p_114495_) {
-        boolean result = super.shouldRender(entity, p_114492_, p_114493_, p_114494_, p_114495_);
+    public boolean shouldRender(EntityElokosa entity, Frustum p_114492_, double p_114493_, double p_114494_, double p_114495_, float partialTicks) {
+        boolean result = super.shouldRender(entity, p_114492_, p_114493_, p_114494_, p_114495_, partialTicks);
         if (!result) {
             int index = 0;
             float[] offsets = { 0.1f, 0, -0.13f, 0.04f, 0.082f, -0.023f, -0.068f };

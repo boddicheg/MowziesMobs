@@ -8,17 +8,20 @@
     "ArmorMaterialMixin",
     "BlockBehaviourMixin",
     "BlockItemMixin",
+    "EntityAccessor",
     "EntityMixin",
+    "LivingEntityAccessor",
     "LivingEntityMixin",
     "PlayerMixin",
-    "SpawnPlacementsMixin"
+    "SpawnPlacementsMixin",
+    "SwingStateAccessor"
   ],
   "client": [
     "client.AbstractClientPlayerMixin",
     "client.BossHealthOverlayMixin",
     "client.CameraMixin",
     "client.GameRendererMixin",
-    "client.ItemInHandRendererMixin",
+    "client.FirstPersonHandsAndItemsRendererMixin",
     "client.LivingEntityRendererMixin",
     "client.MinecraftMixin"
   ],

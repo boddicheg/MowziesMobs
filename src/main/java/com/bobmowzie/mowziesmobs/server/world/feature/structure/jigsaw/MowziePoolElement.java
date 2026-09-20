@@ -89,10 +89,10 @@ public class MowziePoolElement extends SinglePoolElement {
     // `.info()` and pre-parses `.jointType()`/`.name()`/`.pool()`/`.target()` from NBT once instead of re-reading
     // NBT strings each time - used directly here instead of re-deriving them.
     public static boolean canAttachTwoWays(StructureTemplate.JigsawBlockInfo p_54246_, StructureTemplate.JigsawBlockInfo p_54247_) {
-        Direction direction = JigsawBlock.getFrontFacing(p_54246_.info().state());
-        Direction direction1 = JigsawBlock.getFrontFacing(p_54247_.info().state());
-        Direction direction2 = JigsawBlock.getTopFacing(p_54246_.info().state());
-        Direction direction3 = JigsawBlock.getTopFacing(p_54247_.info().state());
+        Direction direction = JigsawBlock.getFrontFacing(p_54246_.state());
+        Direction direction1 = JigsawBlock.getFrontFacing(p_54247_.state());
+        Direction direction2 = JigsawBlock.getTopFacing(p_54246_.state());
+        Direction direction3 = JigsawBlock.getTopFacing(p_54247_.state());
         JigsawBlockEntity.JointType jigsawblockentity$jointtype = p_54246_.jointType();
         boolean flag = jigsawblockentity$jointtype == JigsawBlockEntity.JointType.ROLLABLE;
         return direction == direction1 && (flag || direction2 == direction3) && p_54246_.target().equals(p_54247_.name());

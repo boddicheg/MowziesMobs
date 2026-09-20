@@ -21,7 +21,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
+import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
@@ -91,7 +93,7 @@ public class GeckoFirstPersonRenderer extends GeoObjectRenderer<GeckoPlayer, Voi
             DataTicket.create("mowziesmobs_gecko_first_person_animatable", GeckoPlayer.class);
 
     private final ModelGeckoPlayerFirstPerson geoModel;
-    private final ItemInHandRenderer itemInHandRenderer;
+    private final FirstPersonHandsAndItemsRenderer itemInHandRenderer;
 
     // Left null (not Vec3.ZERO) until a live bone-position-listener callback populates it - SupernovaAbility
     // explicitly null-checks this before use, matching the pre-port field.
@@ -109,11 +111,13 @@ public class GeckoFirstPersonRenderer extends GeoObjectRenderer<GeckoPlayer, Voi
     private PlayerAbility.HandDisplay pendingMainHandDisplay = PlayerAbility.HandDisplay.DEFAULT;
     private PlayerAbility.HandDisplay pendingOffHandDisplay = PlayerAbility.HandDisplay.DEFAULT;
     private float pendingOffHandEquipProgress;
+    private PlayerRenderState pendingPlayerState;
+    private FirstPersonHandsAndItemsRenderState pendingHandsState;
 
     public GeckoFirstPersonRenderer(ModelGeckoPlayerFirstPerson geoModel) {
         super(geoModel);
         this.geoModel = geoModel;
-        this.itemInHandRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
+        this.itemInHandRenderer = Minecraft.getInstance().gameRenderer.firstPersonHandsAndItemsRenderer;
     }
 
     public HashMap<Class<? extends GeckoPlayer>, GeckoFirstPersonRenderer> getModelsToLoad() {
@@ -229,17 +233,17 @@ public class GeckoFirstPersonRenderer extends GeoObjectRenderer<GeckoPlayer, Voi
             PoseStack newMatrixStack = new PoseStack();
             float fixedPitchController = 1.0F - geoModel.getControllerValueInverted("FixedPitchController" + controllerSide);
 
-            newMatrixStack.mulPose(Axis.XP.rotationDegrees(pendingPitch * fixedPitchController));
+            newMatrixStack.rotateDegrees(Axis.XP, pendingPitch * fixedPitchController);
             newMatrixStack.last().normal().mul(bonePose.normal());
             newMatrixStack.last().pose().mul(bonePose.pose());
             newMatrixStack.translate(sideMult * 0.547, 0.7655, 0.625);
 
             if (stack.isEmpty() && !isMainHand && display == PlayerAbility.HandDisplay.FORCE_RENDER && !pendingPlayer.isInvisible()) {
                 newMatrixStack.translate(0.0, -1.0 * pendingOffHandEquipProgress, 0.0);
-                itemInHandRenderer.renderPlayerArm(newMatrixStack, renderTasks, pendingPackedLight, 0.0F, 0.0F, logicalSide);
+                itemInHandRenderer.renderPlayerArm(newMatrixStack, renderTasks, pendingPackedLight, 0.0F, 0.0F, logicalSide, pendingPlayerState);
             } else {
                 InteractionHand hand = isMainHand ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
-                itemInHandRenderer.submitArmWithItem(pendingPlayer, pendingPartialTick, pendingPitch, hand, 0.0F, stack, 0.0F, newMatrixStack, renderTasks, pendingPackedLight);
+                itemInHandRenderer.submitArmWithItem(pendingPlayerState, pendingHandsState, pendingPartialTick, pendingPitch, hand, 0.0F, stack, 0.0F, newMatrixStack, renderTasks, pendingPackedLight);
             }
 
             poseStack.popPose();
@@ -250,12 +254,14 @@ public class GeckoFirstPersonRenderer extends GeoObjectRenderer<GeckoPlayer, Voi
      * Renders both first-person hands (viewmodel arm/gecko rig plus item/arm attachment) for one frame. Called ONCE
      * per frame, not once per hand - see class javadoc "First-person-specific problem" for why.
      */
-    public void renderHands(AbstractClientPlayer player, GeckoPlayer geckoPlayer, float pitch, float partialTicks, PoseStack poseStack, SubmitNodeCollector renderTasks, CameraRenderState cameraState, int combinedLight) {
+    public void renderHands(AbstractClientPlayer player, GeckoPlayer geckoPlayer, float pitch, float partialTicks, PoseStack poseStack, SubmitNodeCollector renderTasks, CameraRenderState cameraState, int combinedLight, PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState handsState) {
         if (!geoModel.isInitialized()) return;
 
         geoModel.setTextureFromPlayer(player);
 
         this.pendingPlayer = player;
+        this.pendingPlayerState = playerState;
+        this.pendingHandsState = handsState;
         this.pendingPitch = pitch;
         this.pendingPartialTick = partialTicks;
         this.pendingPackedLight = combinedLight;

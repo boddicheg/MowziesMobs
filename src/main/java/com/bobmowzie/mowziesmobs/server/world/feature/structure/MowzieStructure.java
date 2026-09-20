@@ -74,7 +74,7 @@ public abstract class MowzieStructure extends Structure {
         int i = chunkPos.getMiddleBlockX();
         int j = chunkPos.getMiddleBlockZ();
         int k = context.chunkGenerator().getFirstOccupiedHeight(i, j, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
-        Holder<Biome> biome = context.chunkGenerator().getBiomeSource().getNoiseBiome(QuartPos.fromBlock(i), QuartPos.fromBlock(k), QuartPos.fromBlock(j), context.randomState().sampler());
+        Holder<Biome> biome = context.biomeResolver().getNoiseBiome(QuartPos.fromBlock(i), QuartPos.fromBlock(k), QuartPos.fromBlock(j));
         if (!allowedBiomes.contains(biome)) {
             return false;
         }

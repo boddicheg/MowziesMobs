@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.server.entity.umvuthana;
 
+import com.bobmowzie.mowziesmobs.mixin.EntityAccessor;
 import com.bobmowzie.mowziesmobs.MMCommon;
 import com.bobmowzie.mowziesmobs.client.model.tools.MathUtils;
 import com.bobmowzie.mowziesmobs.client.model.tools.geckolib.MowzieAnimationController;
@@ -908,13 +909,13 @@ public abstract class EntityUmvuthana extends MowzieGeckoEntity {
         @Override
         public void start() {
             super.start();
-            getUser().setInvulnerable(true);
+            ((EntityAccessor) getUser()).mowziesmobs$setPermanentlyInvulnerable(true);
         }
 
         @Override
         public void end() {
             super.end();
-            getUser().setInvulnerable(false);
+            ((EntityAccessor) getUser()).mowziesmobs$setPermanentlyInvulnerable(false);
         }
 
         @Override

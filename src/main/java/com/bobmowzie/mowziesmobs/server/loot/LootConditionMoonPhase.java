@@ -33,7 +33,7 @@ public record LootConditionMoonPhase(Integer value) implements LootItemCondition
     // is needed here purely to satisfy the API - using the loot context's ORIGIN parameter when present.
     public boolean test(LootContext context) {
         ServerLevel serverlevel = context.getLevel();
-        Vec3 origin = context.getOptionalParameter(LootContextParams.ORIGIN);
+        Vec3 origin = context.getOptional(LootContextParams.ORIGIN);
         BlockPos pos = origin != null ? BlockPos.containing(origin) : BlockPos.ZERO;
         int i = serverlevel.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, pos).index();
         return this.value == i;

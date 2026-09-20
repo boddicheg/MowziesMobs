@@ -63,9 +63,9 @@ accessible	method	net/minecraft/server/level/ServerPlayer	getEnchantedDamage	(Ln
 # LookAtPlayerGoal
 accessible	field	net/minecraft/world/entity/ai/goal/LookAtPlayerGoal	lookTime	I
 
-# ItemInHandRenderer
-accessible	method	net/minecraft/client/renderer/ItemInHandRenderer	renderPlayerArm	(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IFFLnet/minecraft/world/entity/HumanoidArm;)V
-accessible	method	net/minecraft/client/renderer/ItemInHandRenderer	submitArmWithItem	(Lnet/minecraft/client/player/AbstractClientPlayer;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V
+# FirstPersonHandsAndItemsRenderer
+accessible	method	net/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer	renderPlayerArm	(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IFFLnet/minecraft/world/entity/HumanoidArm;Lnet/minecraft/client/renderer/state/level/PlayerRenderState;)V
+accessible	method	net/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer	submitArmWithItem	(Lnet/minecraft/client/renderer/state/level/PlayerRenderState;Lnet/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V
 
 # AvatarRenderer
 accessible	method	net/minecraft/client/renderer/entity/player/AvatarRenderer	getArmPose	(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/world/entity/HumanoidArm;)Lnet/minecraft/client/model/HumanoidModel$ArmPose;

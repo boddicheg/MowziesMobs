@@ -63,7 +63,7 @@ public class RenderAxeAttack extends EntityRenderer<EntityAxeAttack, RenderAxeAt
                 Vec3 playerPos = prevPlayerPos.add(player.position().subtract(prevPlayerPos).scale(delta));
                 Vec3 deltaPos = axePos.subtract(playerPos).scale(-1);
                 poseStack.translate(deltaPos.x(), deltaPos.y(), deltaPos.z());
-                poseStack.mulPose(new Quaternionf(new AxisAngle4f(player.getYRot() * (float) Math.PI / 180f, new Vector3f(0, -1, 0))));
+                poseStack.rotate(new Quaternionf(new AxisAngle4f(player.getYRot() * (float) Math.PI / 180f, new Vector3f(0, -1, 0))));
 
                 // NOTE: submitCustomGeometry's callback runs later (deferred) - see RenderPoisonBall.java's javadoc /
                 // PORTING_NOTES.md's "submitCustomGeometry deferred pose" finding for why this restores `pose`.

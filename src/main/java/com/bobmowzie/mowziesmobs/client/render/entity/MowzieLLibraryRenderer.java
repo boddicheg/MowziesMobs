@@ -41,7 +41,7 @@ public abstract class MowzieLLibraryRenderer<T extends MowzieLLibraryEntity, S e
 
     /** Applies the body rotation and entity scale, mirroring {@code LivingEntityRenderer#setupRotations}. */
     protected void setupRotations(PoseStack poseStack, S state) {
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.yRot));
+        poseStack.rotateDegrees(Axis.YP, 180.0F - state.yRot);
         if (state.scale != 1.0F) {
             poseStack.scale(state.scale, state.scale, state.scale);
         }

@@ -1,5 +1,7 @@
 package com.bobmowzie.mowziesmobs.client.render.entity;
 
+import com.bobmowzie.mowziesmobs.mixin.LivingEntityAccessor;
+import com.bobmowzie.mowziesmobs.mixin.SwingStateAccessor;
 import com.bobmowzie.mowziesmobs.server.capability.FrozenData;
 import com.bobmowzie.mowziesmobs.MMCommon;
 import com.bobmowzie.mowziesmobs.server.capability.DataHandler;
@@ -47,7 +49,7 @@ public class FrozenRenderHandler {
             if (Boolean.TRUE.equals(state.getData(FROZEN_RENDER_DATA_KEY)) && !state.isInvisible) {
                 int overlayCoords = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
 
-                submitNodeCollector.submitModel(getParentModel(), state, poseStack, RenderTypes.entityTranslucent(FROZEN_TEXTURE), lightCoords, overlayCoords, -1, null, state.outlineColor, null);
+                submitNodeCollector.submitModel(getParentModel(), state, poseStack, RenderTypes.entityTranslucent(FROZEN_TEXTURE), lightCoords, overlayCoords, -1, null, state.outlineColor);
             }
         }
     }
@@ -91,7 +93,9 @@ public class FrozenRenderHandler {
             entity.setXRot(entity.xRotO = data.getFrozenPitch());
             entity.yHeadRot = entity.yHeadRotO = data.getFrozenYawHead();
             entity.yBodyRot = entity.yBodyRotO = data.getFrozenRenderYawOffset();
-            entity.attackAnim = entity.oAttackAnim = data.getFrozenSwingProgress();
+            SwingStateAccessor swing = (SwingStateAccessor) ((LivingEntityAccessor) entity).mowziesmobs$getSwingState();
+            swing.mowziesmobs$setAnimation(data.getFrozenSwingProgress());
+            swing.mowziesmobs$setOldAnimation(data.getFrozenSwingProgress());
             entity.walkAnimation.setSpeed(0);
             entity.walkAnimation.stop();
             entity.setShiftKeyDown(false);
@@ -137,15 +141,15 @@ public class FrozenRenderHandler {
         float f3 = 0.4F * Mth.sin(f1 * ((float)Math.PI * 2F));
         float f4 = -0.4F * Mth.sin(swingProgress * (float)Math.PI);
         matrixStackIn.translate(f * (f2 + 0.64000005F), f3 + -0.6F + equippedProgress * -0.6F, f4 + -0.71999997F);
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(f * 45.0F));
+        matrixStackIn.rotateDegrees(Axis.YP, f * 45.0F);
         float f5 = Mth.sin(swingProgress * swingProgress * (float)Math.PI);
         float f6 = Mth.sin(f1 * (float)Math.PI);
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(f * f6 * 70.0F));
-        matrixStackIn.mulPose(Axis.ZP.rotationDegrees(f * f5 * -20.0F));
+        matrixStackIn.rotateDegrees(Axis.YP, f * f6 * 70.0F);
+        matrixStackIn.rotateDegrees(Axis.ZP, f * f5 * -20.0F);
         matrixStackIn.translate(f * -1.0F, 3.6F, 3.5D);
-        matrixStackIn.mulPose(Axis.ZP.rotationDegrees(f * 120.0F));
-        matrixStackIn.mulPose(Axis.XP.rotationDegrees(200.0F));
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(f * -135.0F));
+        matrixStackIn.rotateDegrees(Axis.ZP, f * 120.0F);
+        matrixStackIn.rotateDegrees(Axis.XP, 200.0F);
+        matrixStackIn.rotateDegrees(Axis.YP, f * -135.0F);
         matrixStackIn.translate(f * 5.6F, 0.0D, 0.0D);
         // FIXME 26.1.2 port :: AvatarRenderer#renderRightHand/renderLeftHand now take (PoseStack, SubmitNodeCollector,
         // int, AvatarRenderState) rather than a live AbstractClientPlayer, and AvatarRenderer no longer exposes a raw

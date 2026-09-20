@@ -78,9 +78,9 @@ public class GongRenderer implements BlockEntityRenderer<GongBlockEntity, GongRe
     public void submit(GongRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(0.5, 1.485, 0.5);
-        poseStack.mulPose(MathUtils.quatFromRotationXYZ(0, 0, 180, true));
+        poseStack.rotate(MathUtils.quatFromRotationXYZ(0, 0, 180, true));
         if (state.facingAxis == Direction.Axis.X) {
-            poseStack.mulPose(MathUtils.quatFromRotationXYZ(0, 90, 0, true));
+            poseStack.rotate(MathUtils.quatFromRotationXYZ(0, 90, 0, true));
         }
 
         float f1 = 0.0F;

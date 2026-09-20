@@ -108,7 +108,7 @@ public class EntityPillarPiece extends Entity {
 
     @Override
     public PushReaction getPistonPushReaction() {
-        return PushReaction.BLOCK;
+        return PushReaction.IMMOVEABLE;
     }
 
     @Override

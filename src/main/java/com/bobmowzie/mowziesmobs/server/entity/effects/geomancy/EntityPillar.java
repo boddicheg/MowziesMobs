@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.server.entity.effects.geomancy;
 
+import com.bobmowzie.mowziesmobs.server.util.BlockStateUtil;
 import com.bobmowzie.mowziesmobs.MMCommon;
 import com.bobmowzie.mowziesmobs.client.sound.IGeomancyRumbler;
 import com.bobmowzie.mowziesmobs.server.entity.EntityHandler;
@@ -303,7 +304,7 @@ public class EntityPillar extends EntityGeomancyBase implements IGeomancyRumbler
                 EntitySculptor sculptor = (EntitySculptor) getCaster();
                 if (sculptor.getPillar() == null) sculptor.setPillar(this);
 
-                if (level().getBlockState(getCaster().blockPosition().above((int) (getCaster().getBbHeight() + 1))).blocksMotion()) {
+                if (BlockStateUtil.blocksMotion(level().getBlockState(getCaster().blockPosition().above((int) (getCaster().getBbHeight() + 1))))) {
                     stopRising();
                 }
 

@@ -78,7 +78,7 @@ public class EntityFoliaath extends MowzieLLibraryEntity implements Enemy {
 
     @Override
     public PushReaction getPistonPushReaction() {
-        return PushReaction.IGNORE;
+        return PushReaction.IGNORE_ENTITY;
     }
 
     @Override

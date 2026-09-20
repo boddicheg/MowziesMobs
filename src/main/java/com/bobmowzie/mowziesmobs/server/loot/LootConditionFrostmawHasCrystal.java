@@ -11,7 +11,7 @@ public record LootConditionFrostmawHasCrystal() implements LootItemCondition {
     public static final MapCodec<LootConditionFrostmawHasCrystal> CODEC = MapCodec.unit(LootConditionFrostmawHasCrystal::new);
 
     public boolean test(LootContext context) {
-        if (context.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof EntityFrostmaw frostmaw) {
+        if (context.getOptional(LootContextParams.THIS_ENTITY) instanceof EntityFrostmaw frostmaw) {
             return frostmaw.getHasCrystal();
         }
 

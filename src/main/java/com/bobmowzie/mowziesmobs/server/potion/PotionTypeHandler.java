@@ -1,15 +1,11 @@
 package com.bobmowzie.mowziesmobs.server.potion;
 
 import com.bobmowzie.mowziesmobs.MMCommon;
-import com.bobmowzie.mowziesmobs.server.item.ItemHandler;
-import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.Potions;
 
 /**
  * Created by BobMowzie on 1/10/2019.
@@ -24,10 +20,7 @@ public final class PotionTypeHandler {
         return Registry.registerForHolder(BuiltInRegistries.POTION, MMCommon.resource(name), potion);
     }
 
+    /** Brewing mixes are datapack recipes since 26.3 (see MMRecipes); this only forces class initialisation. */
     public static void register() {
-        FabricPotionBrewingBuilder.BUILD.register(builder -> {
-            builder.addMix(Potions.AWKWARD, ItemHandler.NAGA_FANG, POISON_RESIST);
-            builder.addMix(POISON_RESIST, Items.REDSTONE, LONG_POISON_RESIST);
-        });
     }
 }

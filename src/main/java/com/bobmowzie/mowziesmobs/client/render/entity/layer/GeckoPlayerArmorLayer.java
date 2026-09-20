@@ -198,7 +198,7 @@ public class GeckoPlayerArmorLayer {
                         part.render(tempStack, buffer, lightCoords, OverlayTexture.NO_OVERLAY, color);
                     });
                     if (renderFoil) {
-                        renderTasks.submitCustomGeometry(poseStack, RenderTypes.armorEntityGlint(), (pose, buffer) -> {
+                        renderTasks.submitCustomGeometry(poseStack, RenderTypes.trimmedArmorGlint(), (pose, buffer) -> {
                             PoseStack tempStack = new PoseStack();
                             tempStack.last().set(pose);
                             part.render(tempStack, buffer, lightCoords, OverlayTexture.NO_OVERLAY, color);

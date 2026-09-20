@@ -1,5 +1,7 @@
 package com.bobmowzie.mowziesmobs.client.render.entity.layer;
 
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import com.bobmowzie.mowziesmobs.client.render.MowzieRenderUtils;
 import com.ilexiconn.llibrary.client.model.tools.AdvancedModelRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -67,7 +69,12 @@ public class ItemLayer<S extends EntityRenderState, T extends LivingEntity> {
         if (entity == null) return;
         matrixStackIn.pushPose();
         MowzieRenderUtils.matrixStackFromModel(matrixStackIn, getModelRenderer());
-        Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(entity, getItemstack(), transformType, matrixStackIn, renderTasks, packedLightIn);
+        ItemStack stack = getItemstack();
+        if (!stack.isEmpty()) {
+            ItemStackRenderState itemState = new ItemStackRenderState();
+            Minecraft.getInstance().getItemModelResolver().updateForLiving(itemState, stack, transformType, entity);
+            itemState.submit(matrixStackIn, renderTasks, packedLightIn, OverlayTexture.NO_OVERLAY, 0);
+        }
         matrixStackIn.popPose();
     }
 

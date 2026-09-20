@@ -11,7 +11,7 @@ public record LootConditionElokosaNightForm() implements LootItemCondition {
     public static final MapCodec<LootConditionElokosaNightForm> CODEC = MapCodec.unit(LootConditionElokosaNightForm::new);
 
     public boolean test(LootContext context) {
-        if (context.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof EntityElokosa elokosa) {
+        if (context.getOptional(LootContextParams.THIS_ENTITY) instanceof EntityElokosa elokosa) {
             return elokosa.getNightForm();
         }
 

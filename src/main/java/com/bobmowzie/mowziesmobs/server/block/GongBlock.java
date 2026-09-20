@@ -3,7 +3,6 @@ package com.bobmowzie.mowziesmobs.server.block;
 import com.bobmowzie.mowziesmobs.server.block.entity.BlockEntityHandler;
 import com.bobmowzie.mowziesmobs.server.block.entity.GongBlockEntity;
 import com.bobmowzie.mowziesmobs.server.sound.MMSounds;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
@@ -39,7 +38,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class GongBlock extends BaseEntityBlock {
-    public static final MapCodec<GongBlock> CODEC = simpleCodec(GongBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 //    public static final EnumProperty<BellAttachType> ATTACHMENT = BlockStateProperties.BELL_ATTACHMENT;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
@@ -252,10 +250,6 @@ public class GongBlock extends BaseEntityBlock {
         return super.playerWillDestroy(level, pos, state, player);
     }
 
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     public enum GongPart implements StringRepresentable {
         SIDE_LEFT("side_left"),
@@ -278,7 +272,6 @@ public class GongBlock extends BaseEntityBlock {
     }
 
     public static class GongPartBlock extends HorizontalDirectionalBlock {
-        public static final MapCodec<GongPartBlock> CODEC = simpleCodec(GongPartBlock::new);
 
         // PORTING NOTE (1.21.1 -> 26.1.2): DirectionProperty was removed - HorizontalDirectionalBlock.FACING is now
         // typed EnumProperty<Direction> directly (confirmed against real 26.1.2 HorizontalDirectionalBlock source).
@@ -387,9 +380,5 @@ public class GongBlock extends BaseEntityBlock {
             return BlockHandler.GONG.asItem();
         }
 
-        @Override
-        protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-            return CODEC;
-        }
     }
 }

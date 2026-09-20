@@ -1,6 +1,5 @@
 package com.bobmowzie.mowziesmobs.server.block;
 
-import com.mojang.serialization.MapCodec;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMaps;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -26,7 +25,6 @@ import java.util.stream.Collector;
 import java.util.stream.Stream;
 
 public class BlockGrottol extends HorizontalDirectionalBlock {
-    public static final MapCodec<BlockGrottol> CODEC = simpleCodec(BlockGrottol::new);
     public static final EnumProperty<Variant> VARIANT = EnumProperty.create("variant",Variant.class);
 
     private static final VoxelShape BOUNDS = Shapes.box(
@@ -94,10 +92,6 @@ public class BlockGrottol extends HorizontalDirectionalBlock {
         return world.getBlockState(pos.below()).isSolid();
     }
 
-    @Override
-    protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     public enum Variant implements StringRepresentable {
         DIAMOND(0, "diamond"),

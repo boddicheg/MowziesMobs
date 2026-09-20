@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.server.entity.wroughtnaut;
 
+import com.bobmowzie.mowziesmobs.server.util.BlockStateUtil;
 import com.bobmowzie.mowziesmobs.client.model.tools.ControlledAnimation;
 import com.bobmowzie.mowziesmobs.client.sound.BossMusic;
 import com.bobmowzie.mowziesmobs.client.sound.BossMusicPlayer;
@@ -341,7 +342,7 @@ public class EntityWroughtnaut extends MowzieLLibraryEntity implements Enemy {
 
     @Override
     public PushReaction getPistonPushReaction() {
-        return PushReaction.IGNORE;
+        return PushReaction.IGNORE_ENTITY;
     }
 
     private boolean isAtRestPos() {
@@ -408,7 +409,7 @@ public class EntityWroughtnaut extends MowzieLLibraryEntity implements Enemy {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (; height --> 0; ceilY++) {
             pos.set(hitX, ceilY, hitZ);
-            if (level().getBlockState(pos).blocksMotion()) {
+            if (BlockStateUtil.blocksMotion(level().getBlockState(pos))) {
                 break;
             }
         }

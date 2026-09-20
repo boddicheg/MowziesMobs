@@ -1,4 +1,4 @@
-# Mowzie's Mobs — Fabric 26.2 (Unofficial Port)
+# Mowzie's Mobs — Fabric 26.3 (Unofficial Port)
 
 > [!NOTE]
 > **Official Release & Credits:**
@@ -9,15 +9,15 @@
 
 ## Overview
 
-This repository is an unofficial port of **Mowzie's Mobs** to **Minecraft 26.2** running natively on the **Fabric Loader** and **Fabric API**.
+This repository is an unofficial port of **Mowzie's Mobs** to **Minecraft 26.3** running natively on the **Fabric Loader** and **Fabric API**.
 
 ### System & Dependency Requirements
-- **Minecraft:** `26.2`
+- **Minecraft:** `26.3`
 - **Java:** `25`
 - **Fabric Loader:** `>= 0.16.0`
-- **Fabric API:** `0.160.0+26.2`
-- **GeckoLib:** `5.5.5`
-- **Forge Config API Port (Fabric):** `>= 26.2.0`
+- **Fabric API:** `0.161.0+26.3`
+- **GeckoLib:** `5.5.6`
+- **Forge Config API Port (Fabric):** `>= 26.3.0`
 
 ---
 
@@ -33,21 +33,21 @@ This repository is an unofficial port of **Mowzie's Mobs** to **Minecraft 26.2**
 - Full datagen support for block tags, item tags, entity type tags, biome tags, and recipes.
 - Dynamic registry generation for structures and structure sets (`Wroughtnaut Chamber`, `Frostmaw`, `Umvuthana Grove`, `Monastery`).
 
-### 3. Rendering Pipeline & GeckoLib 5.5.5
+### 3. Rendering Pipeline & GeckoLib 5.5.6
 - Updated entity and block entity renderers to Fabric `EntityRendererRegistry` and `BlockEntityRendererFactories`.
 - Model layers registered via Fabric `ModelLayerRegistry`.
-- Implemented GeckoLib 5.5.5 armor rendering layer (`GeckoPlayerArmorLayer`) with proper layer colors and support for GeckoLib animatable mobs (`IS_GECKOLIB_WEARER`).
-- Updated culling logic (`affectedByCulling`, `getBoundingBoxForCulling`) according to Minecraft 26.2 entity renderer standards.
-- Custom particle shaders and terrain particles ported to 26.2 `SingleQuadParticle.Layer`.
+- Implemented GeckoLib 5.5.6 armor rendering layer (`GeckoPlayerArmorLayer`) with proper layer colors and support for GeckoLib animatable mobs (`IS_GECKOLIB_WEARER`).
+- Updated culling logic (`affectedByCulling`, `getBoundingBoxForCulling`) according to Minecraft 26.3 entity renderer standards.
+- Custom particle shaders and terrain particles ported to 26.3 `SingleQuadParticle.Layer`.
 
-### 4. Minecraft 26.2 Item Definitions & Models
-- Fully updated client item definitions under `assets/mowziesmobs/items/*.json` adhering to 26.2 specification.
+### 4. Minecraft 26.3 Item Definitions & Models
+- Fully updated client item definitions under `assets/mowziesmobs/items/*.json` adhering to 26.3 specification.
 - Converted conditional overrides (such as `blowgun` using `minecraft:using_item` and lunar phases for `elokosa_paw_*`) to modern component/item definition syntax.
 
 ### 5. Entities, Bosses & Gameplay
-- Boss bars ported to Minecraft 26.2 `ServerBossEvent` with dynamic screen darkening and color handling.
+- Boss bars ported to Minecraft 26.3 `ServerBossEvent` with dynamic screen darkening and color handling.
 - Full parity for mobs and bosses: Ferrous Wroughtnaut, Frostmaw, Umvuthi the Sunbird, Naga, Foliaath, Barakoa/Umvuthana tribes, Grottol, Lantern, and Bluff.
-- Celestial / time-of-day logic and physics impulse synchronization updated to 26.2 standards (`level.isBrightOutside()`, `needsSync`).
+- Celestial / time-of-day logic and physics impulse synchronization updated to 26.3 standards (`level.isBrightOutside()`, `needsSync`).
 
 ### 6. Localization
 - 100% key coverage for English (`en_us.json`) and Russian (`ru_ru.json`), including all technical entities, projectiles, effects, and item groups.
@@ -69,4 +69,5 @@ Generated mod artifacts will be located in `build/libs/`.
 ## License & Attribution
 
 - Original mod, art, models, animations, and sound effects are intellectual property of **BobMowzie** and the Mowzie's Mobs team.
-- Port to Minecraft 26.2 Fabric maintained by **roggy666**.
+- Port to Minecraft 26.3 Fabric maintained by **roggy666**.
+

@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.server.entity.frostmaw;
 
+import net.minecraft.util.Prediction;
 import com.bobmowzie.mowziesmobs.client.particle.ParticleCloud;
 import com.bobmowzie.mowziesmobs.client.particle.ParticleRing;
 import com.bobmowzie.mowziesmobs.client.particle.ParticleSnowFlake;
@@ -271,7 +272,7 @@ public class EntityFrostmaw extends MowzieLLibraryEntity implements Enemy {
 
     @Override
     public PushReaction getPistonPushReaction() {
-        return PushReaction.IGNORE;
+        return PushReaction.IGNORE_ENTITY;
     }
 
     @Override
@@ -549,7 +550,7 @@ public class EntityFrostmaw extends MowzieLLibraryEntity implements Enemy {
                 crystalPos = crystalPos.add(position());
                 for (Player player : getPlayersNearby(8, 8, 8, 8)) {
                     if (player.position().distanceTo(crystalPos) <= 1.8 && (player.isCreative() || player.isInvisible()) && !isInventoryFull(player.getInventory())) {
-                        player.getInventory().placeItemBackInInventory(new ItemStack(ItemHandler.ICE_CRYSTAL));
+                        player.getInventory().placeItemBackInInventory(new ItemStack(ItemHandler.ICE_CRYSTAL), Prediction.SERVER_ONLY);
                         setHasCrystal(false);
                         if (level().getDifficulty() != Difficulty.PEACEFUL) {
                             AnimationHandler.INSTANCE.sendAnimationMessage(this, ACTIVATE_NO_CRYSTAL_ANIMATION);

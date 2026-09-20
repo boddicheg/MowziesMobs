@@ -161,7 +161,7 @@ public abstract class EntityGeomancyBase extends EntityMagicEffect implements Ge
 
     @Override
     public PushReaction getPistonPushReaction() {
-        return PushReaction.IGNORE;
+        return PushReaction.IGNORE_ENTITY;
     }
 
     @Override

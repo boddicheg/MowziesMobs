@@ -52,8 +52,8 @@ public class RenderFallingBlock extends EntityRenderer<EntityFallingBlock, Rende
         poseStack.pushPose();
         poseStack.translate(0, 0.5f, 0);
         if (entityIn.getMode() == EntityFallingBlock.EnumFallingBlockMode.MOBILE) {
-            poseStack.mulPose(MathUtils.quatFromRotationXYZ(0, Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()), 0, true));
-            poseStack.mulPose(MathUtils.quatFromRotationXYZ(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot()), 0, 0, true));
+            poseStack.rotate(MathUtils.quatFromRotationXYZ(0, Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()), 0, true));
+            poseStack.rotate(MathUtils.quatFromRotationXYZ(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot()), 0, 0, true));
         }
         else {
             poseStack.translate(0, Mth.lerp(partialTicks, entityIn.prevAnimY, entityIn.animY), 0);

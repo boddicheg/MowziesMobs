@@ -1,5 +1,7 @@
 package com.bobmowzie.mowziesmobs.client;
 
+import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import com.bobmowzie.mowziesmobs.MMCommon;
 import com.bobmowzie.mowziesmobs.client.gui.CustomBossBar;
 import com.bobmowzie.mowziesmobs.client.render.block.SculptorBlockHighlightRenderer;
@@ -71,8 +73,8 @@ public class ClientEventHandler {
      * Called from {@code ItemInHandRendererMixin} for each first person hand. Returns true if vanilla hand rendering
      * must be skipped.
      */
-    public static boolean onHandRender(InteractionHand hand, ItemStack stack, float partialTick, float interpolatedPitch, float swingProgress, float equipProgress, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int packedLight) {
-        // GeckoFirstPersonRenderer renders the held item through ItemInHandRenderer#submitArmWithItem itself
+    public static boolean onHandRender(InteractionHand hand, ItemStack stack, float partialTick, float interpolatedPitch, float swingProgress, float equipProgress, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int packedLight, PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState handsState) {
+        // GeckoFirstPersonRenderer renders the held item through FirstPersonHandsAndItemsRenderer#submitArmWithItem itself
         if (renderingCustomHands) return false;
         if (!ConfigHandler.CLIENT.customPlayerAnims.get()) return false;
 
@@ -92,7 +94,7 @@ public class ClientEventHandler {
             CameraRenderState cameraState = Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
             renderingCustomHands = true;
             try {
-                firstPersonRenderer.renderHands((AbstractClientPlayer) player, geckoPlayerFirstPerson, interpolatedPitch, partialTick, poseStack, submitNodeCollector, cameraState, packedLight);
+                firstPersonRenderer.renderHands((AbstractClientPlayer) player, geckoPlayerFirstPerson, interpolatedPitch, partialTick, poseStack, submitNodeCollector, cameraState, packedLight, playerState, handsState);
             } finally {
                 renderingCustomHands = false;
             }

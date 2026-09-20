@@ -12,7 +12,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -101,10 +102,13 @@ public class GeckoPlayerItemInHandLayer {
             PoseStack newMatrixStack = new PoseStack();
             newMatrixStack.last().normal().mul(bonePose.normal());
             newMatrixStack.last().pose().mul(bonePose.pose());
-            newMatrixStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            newMatrixStack.rotateDegrees(Axis.XP, -90.0F);
 
-            ItemInHandRenderer itemInHandRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
-            itemInHandRenderer.renderItem(player, stack, transformType, newMatrixStack, renderTasks, renderPassInfo.packedLight());
+            if (!stack.isEmpty()) {
+                ItemStackRenderState itemState = new ItemStackRenderState();
+                Minecraft.getInstance().getItemModelResolver().updateForLiving(itemState, stack, transformType, player);
+                itemState.submit(newMatrixStack, renderTasks, renderPassInfo.packedLight(), OverlayTexture.NO_OVERLAY, 0);
+            }
             poseStack.popPose();
         }));
     }

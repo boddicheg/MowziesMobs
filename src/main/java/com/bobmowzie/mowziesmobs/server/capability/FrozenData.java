@@ -172,7 +172,7 @@ public class FrozenData implements SerializableData {
             frozenWalkAnimSpeed = entity.walkAnimation.speed();
             frozenWalkAnimPosition = entity.walkAnimation.position();
             frozenRenderYawOffset = entity.yBodyRot;
-            frozenSwingProgress = entity.attackAnim;
+            frozenSwingProgress = entity.getSwingAnimation(1.0F);
             entity.startRiding(frozenController, true, true);
             entity.stopUsingItem();
 

@@ -1,15 +1,12 @@
 package com.bobmowzie.mowziesmobs.client.render;
 
-import net.minecraft.client.renderer.rendertype.OutputTarget;
-import net.minecraft.client.Minecraft;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
-import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -121,14 +118,14 @@ public abstract class MMRenderType {
             .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false)) // depth test on, depth write off
             .build();
     public static final SingleQuadParticle.Layer PARTICLE_LAYER_TRANSLUCENT_NO_DEPTH =
-            new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, PARTICLE_NO_DEPTH_PIPELINE);
+            new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, PARTICLE_NO_DEPTH_PIPELINE, RenderPipelines.OIT_PARTICLE);
 
-    private static final OutputTarget PARTICLES_TARGET = new OutputTarget("mowziesmobs_particles_target", () -> Minecraft.getInstance().levelRenderer.particlesTarget());
-    /** Particle-sheet render type for particles that draw their own geometry (ribbons, screen-space quads). */
+    /** Particle-sheet render type for particles that draw their own geometry (ribbons, screen-space quads).
+     *  26.3 dropped per-render-type output targets; translucent particles are composited through the OIT particle pipelines instead. */
     public static final RenderType CUSTOM_PARTICLES = RenderType.create("mowziesmobs_custom_particles", RenderSetup.builder(PARTICLE_NO_DEPTH_PIPELINE)
+            .setOitPipelines(RenderPipelines.OIT_PARTICLE)
             .withTexture("Sampler0", TextureAtlas.LOCATION_PARTICLES)
             .useLightmap()
-            .setOutputTarget(PARTICLES_TARGET)
             .createRenderSetup());
 
     // FOLLOW-UP FIX: 26.1.2 composites translucent content from several separate render targets (main scene,
@@ -157,10 +154,11 @@ public abstract class MMRenderType {
             .withCull(false)
             .build();
     public static final SingleQuadParticle.Layer PARTICLE_LAYER_TRANSLUCENT_DEPTH_WRITE =
-            new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, PARTICLE_DEPTH_WRITE_PIPELINE);
+            new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, PARTICLE_DEPTH_WRITE_PIPELINE, RenderPipelines.OIT_PARTICLE);
 
     private static final RenderPipeline TERRAIN_NO_CULL_PIPELINE = RenderPipeline.builder(RenderPipelines.PARTICLE_SNIPPET)
             .withLocation("pipeline/mowziesmobs_terrain_no_cull")
+            .withColorTargetState(ColorTargetState.DEFAULT) // 26.3 pipelines must declare their color target explicitly
             .withCull(false)
             .build();
     public static final SingleQuadParticle.Layer TERRAIN_LAYER_NO_CULL =
@@ -176,5 +174,5 @@ public abstract class MMRenderType {
             .withCull(false)
             .build();
     public static final SingleQuadParticle.Layer PARTICLE_LAYER_DECAL =
-            new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, DECAL_PIPELINE);
+            new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, DECAL_PIPELINE, RenderPipelines.OIT_PARTICLE);
 }

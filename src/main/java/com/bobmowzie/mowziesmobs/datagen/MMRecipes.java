@@ -1,5 +1,13 @@
 package com.bobmowzie.mowziesmobs.datagen;
 
+import com.bobmowzie.mowziesmobs.server.potion.PotionTypeHandler;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.recipes.BrewingRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.Recipe;
+import java.util.List;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
@@ -27,8 +35,8 @@ public class MMRecipes extends FabricRecipeProvider {
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider lookupProvider, RecipeOutput recipeOutput) {
-        return new RecipeProvider(lookupProvider, recipeOutput) {
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider lookupProvider, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        return new RecipeProvider(recipes, advancements) {
             @Override
             public void buildRecipes() {
                 // Shaped
@@ -124,10 +132,16 @@ public class MMRecipes extends FabricRecipeProvider {
                         .blasting(Ingredient.of(ItemHandler.CAPTURED_GROTTOL), RecipeCategory.MISC, CookingBookCategory.MISC, Items.DIAMOND, 1, 200)
                         .unlockedBy(getHasName(ItemHandler.CAPTURED_GROTTOL), has(ItemHandler.CAPTURED_GROTTOL))
                         .save(output, ResourceKey.create(Registries.RECIPE, MMCommon.resource("grottol_blast")));
+
+                // Brewing (registered in code through Fabric's brewing builder before 26.3; now datapack recipes)
+                for (Item container : List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION)) {
+                    BrewingRecipeBuilder.brewingMix(container, Potions.AWKWARD, ItemHandler.NAGA_FANG, PotionTypeHandler.POISON_RESIST).save(output);
+                    BrewingRecipeBuilder.brewingMix(container, PotionTypeHandler.POISON_RESIST, Items.REDSTONE, PotionTypeHandler.LONG_POISON_RESIST).save(output);
+                }
             }
 
             protected @NotNull Criterion<InventoryChangeTrigger.TriggerInstance> has(ItemLike... items) {
-                return inventoryTrigger(ItemPredicate.Builder.item().of(this.registries.lookupOrThrow(Registries.ITEM), items));
+                return inventoryTrigger(ItemPredicate.Builder.item().of(lookupProvider.lookupOrThrow(Registries.ITEM), items));
             }
         };
     }

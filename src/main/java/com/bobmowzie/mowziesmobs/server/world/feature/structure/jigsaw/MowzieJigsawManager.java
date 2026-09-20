@@ -78,7 +78,7 @@ public class MowzieJigsawManager {
                 height = genPos.getY();
             }
 
-            if (!predicate.test(chunkgenerator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(centerX), QuartPos.fromBlock(height), QuartPos.fromBlock(centerZ), context.randomState().sampler()))) {
+            if (!predicate.test(context.biomeResolver().getNoiseBiome(QuartPos.fromBlock(centerX), QuartPos.fromBlock(height), QuartPos.fromBlock(centerZ)))) {
                 return Optional.empty();
             } else {
                 int l = pieceBoundingBox.minY() + poolelementstructurepiece.getGroundLevelDelta();
@@ -285,16 +285,16 @@ public class MowzieJigsawManager {
         }
 
         boolean isJigsawBlockFacingFreeSpace(StructureTemplate.JigsawBlockInfo jigsawBlockInfo, MutableObject<VoxelShape> freeSpace) {
-            Direction direction = JigsawBlock.getFrontFacing(jigsawBlockInfo.info().state());
-            BlockPos thisJigsawBlockPos = jigsawBlockInfo.info().pos();
+            Direction direction = JigsawBlock.getFrontFacing(jigsawBlockInfo.state());
+            BlockPos thisJigsawBlockPos = jigsawBlockInfo.pos();
             BlockPos nextJigsawBlockPos = thisJigsawBlockPos.relative(direction);
             AABB aabb = new AABB(nextJigsawBlockPos);
             return !Shapes.joinIsNotEmpty(freeSpace.getValue(), Shapes.create(aabb.deflate(0.25D)), BooleanOp.ONLY_SECOND);
         }
 
         boolean canJigsawBlockFitNextPiece(StructureTemplate.JigsawBlockInfo jigsawBlockInfo, MutableObject<VoxelShape> freeSpace) {
-            Direction direction = JigsawBlock.getFrontFacing(jigsawBlockInfo.info().state());
-            BlockPos thisJigsawBlockPos = jigsawBlockInfo.info().pos();
+            Direction direction = JigsawBlock.getFrontFacing(jigsawBlockInfo.state());
+            BlockPos thisJigsawBlockPos = jigsawBlockInfo.pos();
             BlockPos nextJigsawBlockPos = thisJigsawBlockPos.relative(direction);
             AABB aabb = new AABB(nextJigsawBlockPos);
             Vec3i offset = direction.getUnitVec3i();
@@ -305,8 +305,8 @@ public class MowzieJigsawManager {
         PieceSelection selectPiece(PieceState pieceState, StructureTemplatePool poolOptional, StructureTemplatePool fallbackPoolOptional, boolean villageBoundaryAdjust, StructureTemplate.JigsawBlockInfo thisPieceJigsawBlock, LevelHeightAccessor heightAccessor, RandomState state) {
             BoundingBox thisPieceBoundingBox = pieceState.piece.getBoundingBox();
             int thisPieceMinY = thisPieceBoundingBox.minY();
-            Direction direction = JigsawBlock.getFrontFacing(thisPieceJigsawBlock.info().state());
-            BlockPos thisJigsawBlockPos = thisPieceJigsawBlock.info().pos();
+            Direction direction = JigsawBlock.getFrontFacing(thisPieceJigsawBlock.state());
+            BlockPos thisJigsawBlockPos = thisPieceJigsawBlock.pos();
             BlockPos nextJigsawBlockPos = thisJigsawBlockPos.relative(direction);
             int thisPieceHeightFromBottomToJigsawBlock = thisJigsawBlockPos.getY() - thisPieceMinY;
             StructurePoolElement structurepoolelement = pieceState.piece.getElement();
@@ -351,7 +351,7 @@ public class MowzieJigsawManager {
                         // Map each jigsaw block to the size of the largest next piece it can generate and largestSizeOfNextNextPiece becomes the largest of these
                         largestSizeOfNextNextPiece = nextPieceJigsawBlocks.stream().mapToInt((blockInfo) -> {
                             // If the next piece's jigsaw block would place inside its own bounding box, return 0
-                            if (!nextPieceBoundingBoxOrigin.isInside(blockInfo.info().pos().relative(JigsawBlock.getFrontFacing(blockInfo.info().state())))) {
+                            if (!nextPieceBoundingBoxOrigin.isInside(blockInfo.pos().relative(JigsawBlock.getFrontFacing(blockInfo.state())))) {
                                 return 0;
                             } else {
                                 ResourceKey<StructureTemplatePool> resourcelocation2 = blockInfo.pool();
@@ -380,7 +380,7 @@ public class MowzieJigsawManager {
                             canAttach = JigsawBlock.canAttach(thisPieceJigsawBlock, nextPieceJigsawBlock);
                         }
                         if (canAttach) {
-                            BlockPos nextPieceJigsawBlockPos = nextPieceJigsawBlock.info().pos();
+                            BlockPos nextPieceJigsawBlockPos = nextPieceJigsawBlock.pos();
                             BlockPos nextPiecePos = nextJigsawBlockPos.subtract(nextPieceJigsawBlockPos);
                             BoundingBox nextPieceBoundingBox = nextPieceCandidate.getBoundingBox(this.structureManager, nextPiecePos, nextPieceRotation);
                             int nextPieceMinY = nextPieceBoundingBox.minY();
@@ -390,7 +390,7 @@ public class MowzieJigsawManager {
                             StructureTemplatePool.Projection structuretemplatepool$projection1 = nextPieceCandidate.getProjection();
                             boolean nextPieceIsRigid = structuretemplatepool$projection1 == StructureTemplatePool.Projection.RIGID;
                             int nextPieceJigsawBlockY = nextPieceJigsawBlockPos.getY();
-                            int k1 = thisPieceHeightFromBottomToJigsawBlock - nextPieceJigsawBlockY + JigsawBlock.getFrontFacing(thisPieceJigsawBlock.info().state()).getStepY();
+                            int k1 = thisPieceHeightFromBottomToJigsawBlock - nextPieceJigsawBlockY + JigsawBlock.getFrontFacing(thisPieceJigsawBlock.state()).getStepY();
                             int l1;
                             if (thisPieceIsRigid && nextPieceIsRigid) {
                                 l1 = thisPieceMinY + k1;
@@ -515,9 +515,9 @@ public class MowzieJigsawManager {
 
             BoundingBox thisPieceBoundingBox = pieceSelection.pieceState.piece.getBoundingBox();
             int thisPieceMinY = thisPieceBoundingBox.minY();
-            int thisPieceHeightFromBottomToJigsawBlock = pieceSelection.origJigsaw.info().pos().getY() - thisPieceMinY;
+            int thisPieceHeightFromBottomToJigsawBlock = pieceSelection.origJigsaw.pos().getY() - thisPieceMinY;
             int pieceGroundLevelDelta = pieceSelection.pieceState.piece.getGroundLevelDelta();
-            int k1 = thisPieceHeightFromBottomToJigsawBlock - pieceSelection.connectedJigsaw.info().pos().getY() + JigsawBlock.getFrontFacing(pieceSelection.origJigsaw.info().state()).getStepY();
+            int k1 = thisPieceHeightFromBottomToJigsawBlock - pieceSelection.connectedJigsaw.pos().getY() + JigsawBlock.getFrontFacing(pieceSelection.origJigsaw.state()).getStepY();
             int k2;
             if (pieceSelection.nextPiece.getProjection() == StructureTemplatePool.Projection.RIGID) {
                 k2 = pieceGroundLevelDelta - k1;
@@ -525,8 +525,8 @@ public class MowzieJigsawManager {
                 k2 = pieceSelection.nextPiece.getGroundLevelDelta();
             }
 
-            pieceSelection.pieceState.piece.addJunction(new JigsawJunction(pieceSelection.connectedJigsaw.info().pos().getX(), pieceSelection.l2 - thisPieceHeightFromBottomToJigsawBlock + pieceGroundLevelDelta, pieceSelection.connectedJigsaw.info().pos().getZ(), k1, pieceSelection.nextPiece.getProjection()));
-            pieceSelection.poolelementstructurepiece.addJunction(new JigsawJunction(pieceSelection.origJigsaw.info().pos().getX(), pieceSelection.l2 - pieceSelection.connectedJigsaw.info().pos().getY() + k2, pieceSelection.origJigsaw.info().pos().getZ(), -k1, pieceSelection.origPiece.getProjection()));
+            pieceSelection.pieceState.piece.addJunction(new JigsawJunction(pieceSelection.connectedJigsaw.pos().getX(), pieceSelection.l2 - thisPieceHeightFromBottomToJigsawBlock + pieceGroundLevelDelta, pieceSelection.connectedJigsaw.pos().getZ(), k1, pieceSelection.nextPiece.getProjection()));
+            pieceSelection.poolelementstructurepiece.addJunction(new JigsawJunction(pieceSelection.origJigsaw.pos().getX(), pieceSelection.l2 - pieceSelection.connectedJigsaw.pos().getY() + k2, pieceSelection.origJigsaw.pos().getZ(), -k1, pieceSelection.origPiece.getProjection()));
             this.pieces.add(pieceSelection.poolelementstructurepiece);
             String tag = null;
             if (pieceSelection.nextPiece instanceof MowziePoolElement) {
@@ -541,10 +541,10 @@ public class MowzieJigsawManager {
             // Skip the jigsaw piece that just connected (unless its two-way)
             if (!(pieceSelection.poolelementstructurepiece.getElement() instanceof MowziePoolElement) || !((MowziePoolElement) pieceSelection.poolelementstructurepiece.getElement()).twoWay()) {
                 nextJigsaws.removeIf(jigsaw -> {
-                    Direction direction = JigsawBlock.getFrontFacing(pieceSelection.origJigsaw.info().state());
-                    BlockPos thisJigsawBlockPos = pieceSelection.origJigsaw.info().pos();
+                    Direction direction = JigsawBlock.getFrontFacing(pieceSelection.origJigsaw.state());
+                    BlockPos thisJigsawBlockPos = pieceSelection.origJigsaw.pos();
                     BlockPos nextJigsawBlockPos = thisJigsawBlockPos.relative(direction);
-                    return jigsaw.info().pos().equals(nextJigsawBlockPos);
+                    return jigsaw.pos().equals(nextJigsawBlockPos);
                 });
             }
 

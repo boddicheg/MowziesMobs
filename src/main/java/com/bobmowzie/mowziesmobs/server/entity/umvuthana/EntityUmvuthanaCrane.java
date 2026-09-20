@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.server.entity.umvuthana;
 
+import com.bobmowzie.mowziesmobs.server.util.BlockStateUtil;
 import com.bobmowzie.mowziesmobs.server.ability.AbilityHandler;
 import com.bobmowzie.mowziesmobs.server.ai.AvoidProjectilesGoal;
 import com.bobmowzie.mowziesmobs.server.ai.NearestAttackableTargetPredicateGoal;
@@ -223,7 +224,7 @@ public class EntityUmvuthanaCrane extends EntityUmvuthanaMinion {
             if (world.hasChunkAt(blockpos)) {
                 BlockPos blockpos1 = blockpos.below();
                 BlockState blockstate = world.getBlockState(blockpos1);
-                return blockstate.isSolid() && blockstate.blocksMotion() && world.noCollision(aabb);
+                return blockstate.isSolid() && BlockStateUtil.blocksMotion(blockstate) && world.noCollision(aabb);
             }
             return false;
         }

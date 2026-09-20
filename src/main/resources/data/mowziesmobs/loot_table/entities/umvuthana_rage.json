@@ -3,18 +3,16 @@
     {
       "name": "umvuthana_rage",
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance_with_enchanted_bonus",
-          "enchantment": "minecraft:looting",
-          "unenchanted_chance": 0.333,
-          "enchanted_chance": {
-            "type": "minecraft:linear",
-            "base": 0.13,
-            "per_level_above_first": 0.02
-          }
+      "condition": {
+        "type": "minecraft:random_chance_with_enchanted_bonus",
+        "enchantment": "minecraft:looting",
+        "unenchanted_chance": 0.333,
+        "enchanted_chance": {
+          "type": "minecraft:linear",
+          "base": 0.13,
+          "per_level_above_first": 0.02
         }
-      ],
+      },
       "entries": [
         {
           "type": "item",
@@ -31,18 +29,20 @@
           "type": "item",
           "name": "minecraft:feather",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "set_count",
+              "type": "set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 2
               }
             },
             {
+              "type": "minecraft:enchanted_count_increase",
               "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 1
               }

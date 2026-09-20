@@ -221,7 +221,7 @@ public class EntitySunstrike extends Entity {
                     damageFire *= ConfigHandler.COMMON.TOOLS_AND_ABILITIES.SUNS_BLESSING.sunsBlessingAttackMultiplier.get();
                     damageMob *= ConfigHandler.COMMON.TOOLS_AND_ABILITIES.SUNS_BLESSING.sunsBlessingAttackMultiplier.get();
                 }
-                if (entity.hurtOrSimulate(damageSources().mobProjectile(this, caster), damageMob)) entity.invulnerableTime = 0;
+                if (entity.hurtOrSimulate(damageSources().mobProjectile(this, caster), damageMob)) entity.setInvulnerableTime(0);
                 if (entity.hurtOrSimulate(damageSources().onFire(), damageFire)) {
                     entity.igniteForSeconds(3);
                 }

@@ -48,7 +48,7 @@ public class RenderIceBall extends EntityRenderer<EntityIceBall, RenderIceBall.I
     @Override
     public void submit(IceBallRenderState state, PoseStack poseStack, SubmitNodeCollector renderTasks, CameraRenderState cameraState) {
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YN.rotation(state.yRot * (float) Math.PI / 180f));
+        poseStack.rotate(Axis.YN, state.yRot * (float) Math.PI / 180f);
         poseStack.translate(0, -0.5f, 0);
 
         RenderType renderType = RenderTypes.entityTranslucent(TEXTURE);

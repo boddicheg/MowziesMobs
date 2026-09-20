@@ -47,7 +47,6 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
-import net.fabricmc.fabric.api.registry.FuelValueEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -118,13 +117,6 @@ public final class ServerEventHandler {
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> onPlayerRightClickEntity(player, hand, entity) ? InteractionResult.FAIL : InteractionResult.PASS);
         AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> onPlayerLeftClickBlock(player, pos, direction) ? InteractionResult.FAIL : InteractionResult.PASS);
         AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> onPlayerAttack(player, entity) ? InteractionResult.FAIL : InteractionResult.PASS);
-
-        FuelValueEvents.BUILD.register((builder, context) -> {
-            builder.add(BlockHandler.CLAWED_LOG, 300);
-            builder.add(BlockHandler.PAINTED_ACACIA, 300);
-            builder.add(BlockHandler.PAINTED_ACACIA_SLAB, 150);
-            builder.add(BlockHandler.THATCH, 100);
-        });
     }
 
     /** Called for both client and server levels. */

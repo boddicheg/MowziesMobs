@@ -20,12 +20,11 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 import java.util.function.Consumer;
 
-public class ItemWroughtAxe extends AxeItem {
+public class ItemWroughtAxe extends Item {
 
     public ItemWroughtAxe(Item.Properties properties) {
-        // AxeItem now takes explicit attack damage/speed baselines; attributes are re-applied explicitly from
-        // config in ItemHandler#modifyComponents so the baseline passed here is irrelevant.
-        super(ToolMaterial.IRON, 0F, 0F, properties);
+        // Attack damage/speed are re-applied from config in ItemHandler#modifyComponents, so the baselines here are irrelevant.
+        super(properties.axe(ToolMaterial.IRON, 0F, 0F));
     }
 
     // isValidRepairItem(ItemStack, ItemStack) no longer exists as an override point. The old "only repairable while

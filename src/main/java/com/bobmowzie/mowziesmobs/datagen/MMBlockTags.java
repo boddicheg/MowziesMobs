@@ -144,20 +144,20 @@ public class MMBlockTags extends FabricTagsProvider.BlockTagsProvider {
 
     private void tagGeomancyUsable() {
         tag(GEOMANCY_USEABLE)
-                .addTag(BlockTags.DIRT)
-                .addTag(BlockTags.TERRACOTTA)
-                .addTag(BlockTags.NYLIUM)
-                .addTag(ConventionalBlockTags.GLAZED_TERRACOTTAS)
-                .addTag(ConventionalBlockTags.COBBLESTONES)
-                .addTag(ConventionalBlockTags.END_STONES)
-                .addTag(ConventionalBlockTags.GRAVELS)
-                .addTag(ConventionalBlockTags.NETHERRACKS)
-                .addTag(ConventionalBlockTags.OBSIDIANS)
-                .addTag(ConventionalBlockTags.ORES)
-                .addTag(ConventionalBlockTags.SANDS)
-                .addTag(ConventionalBlockTags.SANDSTONE_BLOCKS)
-                .addTag(ConventionalBlockTags.SANDSTONE_SLABS)
-                .addTag(ConventionalBlockTags.STONES)
+                .addOptionalTag(BlockTags.DIRT)
+                .addOptionalTag(BlockTags.TERRACOTTA)
+                .addOptionalTag(BlockTags.NYLIUM)
+                .addOptionalTag(ConventionalBlockTags.GLAZED_TERRACOTTAS)
+                .addOptionalTag(ConventionalBlockTags.COBBLESTONES)
+                .addOptionalTag(ConventionalBlockTags.END_STONES)
+                .addOptionalTag(ConventionalBlockTags.GRAVELS)
+                .addOptionalTag(ConventionalBlockTags.NETHERRACKS)
+                .addOptionalTag(ConventionalBlockTags.OBSIDIANS)
+                .addOptionalTag(ConventionalBlockTags.ORES)
+                .addOptionalTag(ConventionalBlockTags.SANDS)
+                .addOptionalTag(ConventionalBlockTags.SANDSTONE_BLOCKS)
+                .addOptionalTag(ConventionalBlockTags.SANDSTONE_SLABS)
+                .addOptionalTag(ConventionalBlockTags.STONES)
                 .add(Blocks.BLACKSTONE)
                 .add(Blocks.BASALT)
                 .add(Blocks.SMOOTH_BASALT)
@@ -209,12 +209,12 @@ public class MMBlockTags extends FabricTagsProvider.BlockTagsProvider {
     }
 
     private void tagConcrete(TagKey<Block> key) {
-        tag(key).addTag(ConventionalBlockTags.CONCRETES);
+        tag(key).addOptionalTag(ConventionalBlockTags.CONCRETES);
     }
 
     private void tagBricks(TagKey<Block> key) {
         tag(key)
-                .addTag(BlockTags.STONE_BRICKS)
+                .addOptionalTag(BlockTags.STONE_BRICKS)
                 .add(Blocks.BRICKS)
                 .add(Blocks.DEEPSLATE_BRICKS)
                 .add(Blocks.CRACKED_DEEPSLATE_BRICKS)

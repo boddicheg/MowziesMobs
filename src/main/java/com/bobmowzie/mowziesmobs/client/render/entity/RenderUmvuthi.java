@@ -66,7 +66,7 @@ public class RenderUmvuthi extends MowzieGeoEntityRenderer<EntityUmvuthi, Living
         if (showBurst && !renderState.isInvisible) {
             poseStack.pushPose();
             Quaternionf quat = new Quaternionf(cameraState.orientation);
-            poseStack.mulPose(quat);
+            poseStack.rotate(quat);
             poseStack.translate(0, 1, 0);
             poseStack.scale(0.8f, 0.8f, 0.8f);
 
@@ -130,8 +130,8 @@ public class RenderUmvuthi extends MowzieGeoEntityRenderer<EntityUmvuthi, Living
     }
 
     @Override
-    public boolean shouldRender(EntityUmvuthi umvuthi, Frustum frustum, double p_114493_, double p_114494_, double p_114495_) {
-        boolean result = super.shouldRender(umvuthi, frustum, p_114493_, p_114494_, p_114495_);
+    public boolean shouldRender(EntityUmvuthi umvuthi, Frustum frustum, double p_114493_, double p_114494_, double p_114495_, float partialTicks) {
+        boolean result = super.shouldRender(umvuthi, frustum, p_114493_, p_114494_, p_114495_, partialTicks);
         if (!result) umvuthi.headPos[0] = umvuthi.position().add(0, umvuthi.getEyeHeight(), 0);
         return result;
     }

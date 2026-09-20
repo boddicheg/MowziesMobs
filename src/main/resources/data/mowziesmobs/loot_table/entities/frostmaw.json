@@ -3,14 +3,17 @@
     {
       "name": "frostmaw_has_crystal",
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "killed_by_player"
-        },
-        {
-          "condition": "mowziesmobs:has_crystal"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "killed_by_player"
+          },
+          {
+            "type": "mowziesmobs:has_crystal"
+          }
+        ]
+      },
       "entries": [
         {
           "type": "item",
@@ -22,21 +25,24 @@
     {
       "name": "frostmaw_no_crystal",
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "killed_by_player"
-        },
-        {
-          "condition": "minecraft:inverted",
-          "term": {
-            "condition": "mowziesmobs:has_crystal"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "killed_by_player"
+          },
+          {
+            "type": "minecraft:inverted",
+            "term": {
+              "type": "mowziesmobs:has_crystal"
+            }
+          },
+          {
+            "type": "minecraft:weather_check",
+            "raining": true
           }
-        },
-        {
-          "condition": "minecraft:weather_check",
-          "raining": true
-        }
-      ],
+        ]
+      },
       "entries": [
         {
           "type": "item",

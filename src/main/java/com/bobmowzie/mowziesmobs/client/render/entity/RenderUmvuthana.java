@@ -75,8 +75,8 @@ public class RenderUmvuthana extends MowzieGeoEntityRenderer<EntityUmvuthana, Li
     }
 
     @Override
-    public boolean shouldRender(EntityUmvuthana entity, Frustum p_114492_, double p_114493_, double p_114494_, double p_114495_) {
-        boolean result = super.shouldRender(entity, p_114492_, p_114493_, p_114494_, p_114495_);
+    public boolean shouldRender(EntityUmvuthana entity, Frustum p_114492_, double p_114493_, double p_114494_, double p_114495_, float partialTicks) {
+        boolean result = super.shouldRender(entity, p_114492_, p_114493_, p_114494_, p_114495_, partialTicks);
         if (!result) entity.headPos[0] = entity.position().add(0, entity.getEyeHeight(), 0);
         return result;
     }

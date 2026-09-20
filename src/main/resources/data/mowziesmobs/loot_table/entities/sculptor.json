@@ -3,11 +3,9 @@
     {
       "name": "sculptor",
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "killed_by_player"
-        }
-      ],
+      "condition": {
+        "type": "killed_by_player"
+      },
       "entries": [
         {
           "type": "item",

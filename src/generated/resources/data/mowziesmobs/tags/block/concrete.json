@@ -1,5 +1,8 @@
 {
   "values": [
-    "#c:concretes"
+    {
+      "id": "#c:concretes",
+      "required": false
+    }
   ]
 }

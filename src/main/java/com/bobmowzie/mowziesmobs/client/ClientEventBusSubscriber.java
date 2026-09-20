@@ -1,5 +1,6 @@
 package com.bobmowzie.mowziesmobs.client;
 
+import net.minecraft.client.renderer.rendertype.RenderType;
 import com.bobmowzie.mowziesmobs.MMCommon;
 import com.bobmowzie.mowziesmobs.client.gui.GuiSculptorTrade;
 import com.bobmowzie.mowziesmobs.client.gui.GuiUmvuthanaTrade;
@@ -78,12 +79,9 @@ public class ClientEventBusSubscriber {
             Model model = ItemWroughtHelm.ArmorRender.getArmorModel();
             if (model == null) return;
             Identifier texture = Identifier.fromNamespaceAndPath(MMCommon.MODID, "textures/item/wrought_helmet.png");
-            submitNodeCollector.order(1).submitModel(model, renderState, poseStack, RenderTypes.armorCutoutNoCull(texture),
-                    light, OverlayTexture.NO_OVERLAY, -1, null, renderState.outlineColor, null);
-            if (stack.hasFoil()) {
-                submitNodeCollector.order(2).submitModel(model, renderState, poseStack, RenderTypes.armorEntityGlint(),
-                        light, OverlayTexture.NO_OVERLAY, -1, null, renderState.outlineColor, null);
-            }
+            RenderType renderType = stack.hasFoil() ? RenderTypes.armorCutoutNoCullGlint(texture) : RenderTypes.armorCutoutNoCull(texture);
+            submitNodeCollector.order(1).submitModel(model, renderState, poseStack, renderType,
+                    light, OverlayTexture.NO_OVERLAY, -1, null, renderState.outlineColor);
         }, ItemHandler.WROUGHT_HELMET);
     }
 }

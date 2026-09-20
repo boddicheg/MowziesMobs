@@ -30,7 +30,7 @@ public class SunblockLayer<S extends LivingEntityRenderState, M extends EntityMo
             int tintColor = ARGB.colorFromFloat(1, 1, 1, 0.1f);
 
             submitNodeCollector.submitModel(getParentModel(), state, poseStack, RenderTypes.energySwirl(getTextureLocation(), xOffset(f), f * 0.01F),
-                    lightCoords, overlayCoords, tintColor, null, state.outlineColor, null);
+                    lightCoords, overlayCoords, tintColor, null, state.outlineColor);
         }
     }
 
