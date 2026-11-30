@@ -60,7 +60,7 @@ public class ClientEventHandler {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             LocalPlayer player = client.player;
             if (player != null && player.isPassenger() && player.getVehicle() instanceof EntityFrozenController) {
-                client.gui.hud.setOverlayMessage(Component.empty(), false);
+                client.gui.setOverlayMessage(Component.empty(), false);
             }
         });
         HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, FROZEN_OVERLAY_ELEMENT, (graphics, deltaTracker) -> renderFrozenOverlay(graphics));
@@ -72,7 +72,7 @@ public class ClientEventHandler {
      * must be skipped.
      */
     public static boolean onHandRender(InteractionHand hand, ItemStack stack, float partialTick, float interpolatedPitch, float swingProgress, float equipProgress, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int packedLight) {
-        // GeckoFirstPersonRenderer renders the held item through ItemInHandRenderer#submitArmWithItem itself
+        // GeckoFirstPersonRenderer renders the held item through ItemInHandRenderer#renderArmWithItem itself
         if (renderingCustomHands) return false;
         if (!ConfigHandler.CLIENT.customPlayerAnims.get()) return false;
 
@@ -89,7 +89,7 @@ public class ClientEventHandler {
 
         // renderHands covers both hands in one call, so it is only invoked once per frame
         if (hand == InteractionHand.MAIN_HAND) {
-            CameraRenderState cameraState = Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
+            CameraRenderState cameraState = Minecraft.getInstance().gameRenderer.getGameRenderState().levelRenderState.cameraRenderState;
             renderingCustomHands = true;
             try {
                 firstPersonRenderer.renderHands((AbstractClientPlayer) player, geckoPlayerFirstPerson, interpolatedPitch, partialTick, poseStack, submitNodeCollector, cameraState, packedLight);
@@ -126,7 +126,7 @@ public class ClientEventHandler {
         GeoRenderer<GeckoPlayer, Void, GeoRenderState> renderer = geckoPlayer.getPlayerRenderer();
         if (!(renderer instanceof GeckoRenderPlayer geckoRenderPlayer)) return false;
 
-        CameraRenderState cameraState = Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
+        CameraRenderState cameraState = Minecraft.getInstance().gameRenderer.getGameRenderState().levelRenderState.cameraRenderState;
         float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
         geckoRenderPlayer.render((AbstractClientPlayer) player, geckoPlayer, poseStack, submitNodeCollector, cameraState, renderState.lightCoords, partialTick);
         return true;

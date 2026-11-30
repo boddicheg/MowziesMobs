@@ -8,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -23,7 +24,7 @@ public class MMBiomeTags extends FabricTagsProvider<Biome> {
         super(output, Registries.BIOME, provider);
     }
 
-    protected TagAppender<Biome> tag(TagKey<Biome> tag) {
+    protected TagAppender<ResourceKey<Biome>, Biome> tag(TagKey<Biome> tag) {
         return builder(tag);
     }
 

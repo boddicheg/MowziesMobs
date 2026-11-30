@@ -13,16 +13,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import org.jetbrains.annotations.NotNull;
 
-public class MonasteryStairsProcessor implements StructureProcessor {
+public class MonasteryStairsProcessor extends StructureProcessor {
     public static final MonasteryStairsProcessor INSTANCE = new MonasteryStairsProcessor();
     public static final MapCodec<MonasteryStairsProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
     @Override
-    public MapCodec<? extends StructureProcessor> codec() {
-        return CODEC;
+    protected StructureProcessorType<?> getType() {
+        return ProcessorHandler.STAIRS_PROCESSOR;
     }
 
     private static final BlockState andesiteStairs = Blocks.ANDESITE_STAIRS.defaultBlockState();
@@ -34,7 +35,7 @@ public class MonasteryStairsProcessor implements StructureProcessor {
     private static final BlockState[] RAIL = { cobbledDeepslateWall, cobbledDeepslate };
 
     @Override
-    public StructureTemplate.StructureBlockInfo processBlock(LevelReader levelReader, BlockPos targetPosition, BlockPos referencePos, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo blockInfoGlobal, StructurePlaceSettings structurePlacementData) {
+    public StructureTemplate.StructureBlockInfo processBlock(LevelReader levelReader, BlockPos targetPosition, BlockPos referencePos, StructureTemplate.StructureBlockInfo blockInfoLocal, StructureTemplate.StructureBlockInfo blockInfoGlobal, StructurePlaceSettings structurePlacementData) {
         BlockState startingState = blockInfoGlobal.state();
         BlockState[] blocksToPlace;
         if (startingState.is(Blocks.END_STONE_BRICK_STAIRS) || startingState.is(Blocks.NETHER_BRICK_STAIRS)) {

@@ -29,10 +29,10 @@ public class MMItemTags extends FabricTagsProvider.ItemTagsProvider {
         super(output, lookupProvider);
     }
 
-    public static class MMTagAppender implements net.minecraft.data.tags.TagAppender<Item> {
-        private final net.minecraft.data.tags.TagAppender<Item> appender;
+    public static class MMTagAppender implements net.minecraft.data.tags.TagAppender<ResourceKey<Item>, Item> {
+        private final net.minecraft.data.tags.TagAppender<ResourceKey<Item>, Item> appender;
 
-        public MMTagAppender(net.minecraft.data.tags.TagAppender<Item> appender) {
+        public MMTagAppender(net.minecraft.data.tags.TagAppender<ResourceKey<Item>, Item> appender) {
             this.appender = appender;
         }
 

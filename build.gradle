@@ -76,3 +76,8 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.compilerArgs << '-Xmaxerrs' << '3000'
 }
+tasks.named('jar') {
+    from('License.txt') {
+        into('META-INF')
+    }
+}

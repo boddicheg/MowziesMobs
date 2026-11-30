@@ -8,6 +8,7 @@ import com.bobmowzie.mowziesmobs.server.entity.EntityHandler;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
@@ -20,10 +21,10 @@ public class MMEntityTypeTags extends FabricTagsProvider.EntityTypeTagsProvider 
         super(output, provider);
     }
 
-    public static class MMTagAppender implements net.minecraft.data.tags.TagAppender<EntityType<?>> {
-        private final net.minecraft.data.tags.TagAppender<EntityType<?>> appender;
+    public static class MMTagAppender implements net.minecraft.data.tags.TagAppender<ResourceKey<EntityType<?>>, EntityType<?>> {
+        private final net.minecraft.data.tags.TagAppender<ResourceKey<EntityType<?>>, EntityType<?>> appender;
 
-        public MMTagAppender(net.minecraft.data.tags.TagAppender<EntityType<?>> appender) {
+        public MMTagAppender(net.minecraft.data.tags.TagAppender<ResourceKey<EntityType<?>>, EntityType<?>> appender) {
             this.appender = appender;
         }
 

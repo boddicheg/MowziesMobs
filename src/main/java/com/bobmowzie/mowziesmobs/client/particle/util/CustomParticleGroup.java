@@ -20,7 +20,7 @@ import java.util.List;
  * these particles write their own vertices (camera-relative) through {@code submitCustomGeometry}.
  */
 public class CustomParticleGroup extends ParticleGroup<Particle> {
-    public static final ParticleRenderType RENDER_TYPE = new ParticleRenderType("mowziesmobs:custom", "MMC");
+    public static final ParticleRenderType RENDER_TYPE = new ParticleRenderType("mowziesmobs:custom");
 
     public CustomParticleGroup(ParticleEngine engine) {
         super(engine);

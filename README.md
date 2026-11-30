@@ -1,4 +1,4 @@
-# Mowzie's Mobs — Fabric 26.2 (Unofficial Port)
+# Mowzie's Mobs — Fabric 26.1 (Unofficial Backport)
 
 > [!NOTE]
 > **Official Release & Credits:**
@@ -9,19 +9,19 @@
 
 ## Overview
 
-This repository is an unofficial port of **Mowzie's Mobs** to **Minecraft 26.2** running natively on the **Fabric Loader** and **Fabric API**.
+This checkout backports the [unofficial Fabric 26.2 branch](https://github.com/roggy666/MowziesMobs-26.3/tree/fabric-26.2) to **Minecraft 26.1**. It uses the existing mod ID, assets, and registry names.
 
 ### System & Dependency Requirements
-- **Minecraft:** `26.2`
+- **Minecraft:** `26.1`
 - **Java:** `25`
-- **Fabric Loader:** `>= 0.16.0`
-- **Fabric API:** `0.160.0+26.2`
-- **GeckoLib:** `5.5.5`
-- **Forge Config API Port (Fabric):** `>= 26.2.0`
+- **Fabric Loader:** `0.20.1`
+- **Fabric API:** `0.155.3+26.1.2`
+- **GeckoLib (Fabric):** `5.5` for Minecraft `26.1`
+- **Forge Config API Port (Fabric):** `26.1.5`
 
 ---
 
-## What Was Done in This Port
+## Changes in the Upstream 26.2 Port
 
 ### 1. Pure Fabric API Migration
 - Fully transitioned from NeoForge shim compatibility layers directly to standard **Fabric API**.

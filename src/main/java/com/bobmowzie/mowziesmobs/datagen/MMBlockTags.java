@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
@@ -25,10 +26,10 @@ public class MMBlockTags extends FabricTagsProvider.BlockTagsProvider {
         super(output, lookupProvider);
     }
 
-    public static class MMTagAppender implements net.minecraft.data.tags.TagAppender<Block> {
-        private final net.minecraft.data.tags.TagAppender<Block> appender;
+    public static class MMTagAppender implements net.minecraft.data.tags.TagAppender<ResourceKey<Block>, Block> {
+        private final net.minecraft.data.tags.TagAppender<ResourceKey<Block>, Block> appender;
 
-        public MMTagAppender(net.minecraft.data.tags.TagAppender<Block> appender) {
+        public MMTagAppender(net.minecraft.data.tags.TagAppender<ResourceKey<Block>, Block> appender) {
             this.appender = appender;
         }
 
@@ -205,7 +206,24 @@ public class MMBlockTags extends FabricTagsProvider.BlockTagsProvider {
     }
 
     private void tagConcretePowder(TagKey<Block> key) {
-        Blocks.CONCRETE_POWDER.asList().forEach(block -> tag(key).add(block));
+        tag(key).add(
+                Blocks.WHITE_CONCRETE_POWDER,
+                Blocks.ORANGE_CONCRETE_POWDER,
+                Blocks.MAGENTA_CONCRETE_POWDER,
+                Blocks.LIGHT_BLUE_CONCRETE_POWDER,
+                Blocks.YELLOW_CONCRETE_POWDER,
+                Blocks.LIME_CONCRETE_POWDER,
+                Blocks.PINK_CONCRETE_POWDER,
+                Blocks.GRAY_CONCRETE_POWDER,
+                Blocks.LIGHT_GRAY_CONCRETE_POWDER,
+                Blocks.CYAN_CONCRETE_POWDER,
+                Blocks.PURPLE_CONCRETE_POWDER,
+                Blocks.BLUE_CONCRETE_POWDER,
+                Blocks.BROWN_CONCRETE_POWDER,
+                Blocks.GREEN_CONCRETE_POWDER,
+                Blocks.RED_CONCRETE_POWDER,
+                Blocks.BLACK_CONCRETE_POWDER
+        );
     }
 
     private void tagConcrete(TagKey<Block> key) {

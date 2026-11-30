@@ -7,7 +7,6 @@ import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.CompareOp;
-import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.particle.SingleQuadParticle;
@@ -57,8 +56,7 @@ public abstract class MMRenderType {
     // separate "screen-filling wash" bug on the particle pipeline below, which had the same wrong CompareOp.)
     private static final RenderPipeline GLOW_EFFECT_PIPELINE = RenderPipeline.builder(RenderPipelines.BEACON_BEAM_SNIPPET)
             .withLocation("pipeline/mowziesmobs_glow_effect")
-            .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
+            .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS)
             .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
             .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
             .withCull(false)
@@ -66,8 +64,7 @@ public abstract class MMRenderType {
 
     private static final RenderPipeline SOLAR_FLARE_PIPELINE = RenderPipeline.builder(RenderPipelines.BEACON_BEAM_SNIPPET)
             .withLocation("pipeline/mowziesmobs_solar_flare")
-            .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
+            .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS)
             .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
             .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
             .withCull(false)
@@ -123,7 +120,7 @@ public abstract class MMRenderType {
     public static final SingleQuadParticle.Layer PARTICLE_LAYER_TRANSLUCENT_NO_DEPTH =
             new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, PARTICLE_NO_DEPTH_PIPELINE);
 
-    private static final OutputTarget PARTICLES_TARGET = new OutputTarget("mowziesmobs_particles_target", () -> Minecraft.getInstance().levelRenderer.particlesTarget());
+    private static final OutputTarget PARTICLES_TARGET = new OutputTarget("mowziesmobs_particles_target", () -> Minecraft.getInstance().levelRenderer.getParticlesTarget());
     /** Particle-sheet render type for particles that draw their own geometry (ribbons, screen-space quads). */
     public static final RenderType CUSTOM_PARTICLES = RenderType.create("mowziesmobs_custom_particles", RenderSetup.builder(PARTICLE_NO_DEPTH_PIPELINE)
             .withTexture("Sampler0", TextureAtlas.LOCATION_PARTICLES)

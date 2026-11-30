@@ -608,8 +608,8 @@ public abstract class EntityElokosa extends MowzieGeckoEntity implements Enemy {
     }
 
     @Override
-    public void knockback(double strength, double x, double z, DamageSource source, float damage, boolean comesFromEffect) {
-        super.knockback(strength, x, z, source, damage, comesFromEffect);
+    public void knockback(double strength, double x, double z) {
+        super.knockback(strength, x, z);
         knockBackAngle = Math.toDegrees(Math.atan2(z, x));
     }
 

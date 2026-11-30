@@ -370,9 +370,7 @@ public abstract class MowzieEntity extends PathfinderMob implements Intermittent
                     livingTarget.knockback(
                             knockback * 0.5F,
                             Mth.sin(getYRot() * (float) (Math.PI / 180.0)),
-                            -Mth.cos(getYRot() * (float) (Math.PI / 180.0)),
-                            damagesource,
-                            damage
+                            -Mth.cos(getYRot() * (float) (Math.PI / 180.0))
                     );
 
                     setDeltaMovement(getDeltaMovement().multiply(0.6, 1, 0.6));
