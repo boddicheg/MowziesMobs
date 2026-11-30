@@ -1,72 +1,70 @@
-# Mowzie's Mobs — Fabric 26.1 (Unofficial Backport)
+<p align="center">
+  <a href="https://modrinth.com/mod/mowzies-mobs">
+    <img src="https://cdn.modrinth.com/data/cached_images/0af73e1d9af56d47917a5ab3948cd37a24bc6f21_0.webp" width="500" alt="Mowzie's Mobs splash art featuring Umvuthi, Frostmaw, and the Ferrous Wroughtnaut">
+  </a>
+</p>
 
-> [!NOTE]
-> **Official Release & Credits:**
-> This is an unofficial port. The original mod is created and maintained by **BobMowzie** and the Mowzie's Mobs team.  
-> Official Release: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs) | Source: [GitHub (BobMowzie/MowziesMobs-Public)](https://github.com/BobMowzie/MowziesMobs-Public)
+# Mowzie’s Mobs for Fabric
 
----
+[![Minecraft Java Edition 26.1](https://img.shields.io/badge/Minecraft_Java-26.1-3C8527)](#usage)
+[![Fabric Loader](https://img.shields.io/badge/Loader-Fabric-DBD0B4)](#usage)
+[![Java 25](https://img.shields.io/badge/Java-25-E76F00)](#usage)
+[![Build from source](https://img.shields.io/badge/Build-from_source-6F42C1)](#build-from-source)
 
-## Overview
+Mowzie’s Mobs adds creatures and bosses with their own animations and combat
+behaviors. Find Frostmaw in snowy terrain, the Ferrous Wroughtnaut underground,
+and Umvuthi the Sunbird in savanna groves.
 
-This checkout backports the [unofficial Fabric 26.2 branch](https://github.com/roggy666/MowziesMobs-26.3/tree/fabric-26.2) to **Minecraft 26.1**. It uses the existing mod ID, assets, and registry names.
+This unofficial backport brings Mowzie’s Mobs 1.9.0 to **Minecraft Java Edition
+26.1** on Fabric. It is based on [roggy666’s Fabric 26.2 port](https://github.com/roggy666/MowziesMobs-26.3/tree/fabric-26.2).
 
-### System & Dependency Requirements
-- **Minecraft:** `26.1`
-- **Java:** `25`
-- **Fabric Loader:** `0.20.1`
-- **Fabric API:** `0.155.3+26.1.2`
-- **GeckoLib (Fabric):** `5.5` for Minecraft `26.1`
-- **Forge Config API Port (Fabric):** `26.1.5`
+[![Frostmaw in an ice spikes biome](https://cdn.modrinth.com/data/BFbX9xcm/images/8ab59f2868b4c112b7a75dd0a813aab70a15d055.png)](https://modrinth.com/mod/mowzies-mobs/gallery)
 
----
+## Usage
 
-## Changes in the Upstream 26.2 Port
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1 or newer for
+   Minecraft 26.1 and run the game with Java 25.
+2. [Build the mod JAR from source](#build-from-source). Copy it into your
+   instance’s `mods` folder along with the dependencies below.
+3. For multiplayer, install the same mod and dependencies on the dedicated
+   server and on every client.
 
-### 1. Pure Fabric API Migration
-- Fully transitioned from NeoForge shim compatibility layers directly to standard **Fabric API**.
-- Network architecture ported to Fabric Networking (`ServerPlayNetworking`, `ClientPlayNetworking`, `PayloadTypeRegistry`, `CustomPacketPayload`).
-- Lifecycle, event hooks, entity attribute registration, and menu screens ported to standard Fabric entrypoints and callbacks.
+| Dependency | Tested version |
+| --- | --- |
+| [Fabric API](https://modrinth.com/mod/fabric-api/version/3dM0X6ou) | 0.155.3+26.1.2 |
+| [GeckoLib](https://modrinth.com/mod/geckolib/version/yUpAp23B) | 5.5 for Fabric 26.1 |
+| [Forge Config API Port](https://modrinth.com/mod/forge-config-api-port/version/jUe0ucoE) | 26.1.5 for Fabric |
 
-### 2. Fabric Data Generation (`fabric-datagen`)
-- Configured Fabric Data Generation entrypoint (`DataGenerators.java`).
-- Full datagen support for block tags, item tags, entity type tags, biome tags, and recipes.
-- Dynamic registry generation for structures and structure sets (`Wroughtnaut Chamber`, `Frostmaw`, `Umvuthana Grove`, `Monastery`).
+The first launch creates `config/mowziesmobs-common.toml` for settings such as
+mob spawning and structure generation. On an existing world, explore newly
+generated chunks to find the mod’s boss structures.
 
-### 3. Rendering Pipeline & GeckoLib 5.5.5
-- Updated entity and block entity renderers to Fabric `EntityRendererRegistry` and `BlockEntityRendererFactories`.
-- Model layers registered via Fabric `ModelLayerRegistry`.
-- Implemented GeckoLib 5.5.5 armor rendering layer (`GeckoPlayerArmorLayer`) with proper layer colors and support for GeckoLib animatable mobs (`IS_GECKOLIB_WEARER`).
-- Updated culling logic (`affectedByCulling`, `getBoundingBoxForCulling`) according to Minecraft 26.2 entity renderer standards.
-- Custom particle shaders and terrain particles ported to 26.2 `SingleQuadParticle.Layer`.
+## Build from source
 
-### 4. Minecraft 26.2 Item Definitions & Models
-- Fully updated client item definitions under `assets/mowziesmobs/items/*.json` adhering to 26.2 specification.
-- Converted conditional overrides (such as `blowgun` using `minecraft:using_item` and lunar phases for `elokosa_paw_*`) to modern component/item definition syntax.
+Set `JAVA_HOME` to a JDK 25 installation and run the Gradle wrapper from the
+repository root.
 
-### 5. Entities, Bosses & Gameplay
-- Boss bars ported to Minecraft 26.2 `ServerBossEvent` with dynamic screen darkening and color handling.
-- Full parity for mobs and bosses: Ferrous Wroughtnaut, Frostmaw, Umvuthi the Sunbird, Naga, Foliaath, Barakoa/Umvuthana tribes, Grottol, Lantern, and Bluff.
-- Celestial / time-of-day logic and physics impulse synchronization updated to 26.2 standards (`level.isBrightOutside()`, `needsSync`).
+**Windows**
 
-### 6. Localization
-- 100% key coverage for English (`en_us.json`) and Russian (`ru_ru.json`), including all technical entities, projectiles, effects, and item groups.
-
----
-
-## Building from Source
-
-To build the mod jar:
-
-```bash
-./gradlew build
+```powershell
+.\gradlew.bat clean build
 ```
 
-Generated mod artifacts will be located in `build/libs/`.
+**macOS and Linux**
 
----
+```sh
+./gradlew clean build
+```
 
-## License & Attribution
+The playable JAR is `build/libs/mowziesmobs-fabric-26.1-1.9.0.jar`.
 
-- Original mod, art, models, animations, and sound effects are intellectual property of **BobMowzie** and the Mowzie's Mobs team.
-- Port to Minecraft 26.2 Fabric maintained by **roggy666**.
+## Credits and license
+
+Bob Mowzie and the Mowzie’s Mobs team created the original mod and its artwork.
+See the [official CurseForge page](https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs)
+and [original source](https://github.com/BobMowzie/MowziesMobs-Public). The splash
+art and Frostmaw screenshot are from the official
+[Mowzie’s Mobs Modrinth page](https://modrinth.com/mod/mowzies-mobs).
+
+The original project is **All Rights Reserved** unless otherwise stated. See
+[License.txt](License.txt) for the full terms.
